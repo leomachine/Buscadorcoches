@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border
   <button class="back" data-go="home">Volver</button>
   <div class="top"><h2 style="font-size:28px">Pasa el microondas</h2><span class="hot" id="bRound"></span></div>
   <div id="bSetup">
-    <div class="lbl">Modo</div>
+    <div class="lbl">Secciones (elige las que quieras)</div>
     <div class="chips" id="bMode"></div>
     <div class="lbl">Reglas</div>
     <p style="margin:0;color:var(--mut)">Sale una frase. El que tiene el móvil dice una respuesta válida y toca "Pasar". El tiempo es secreto. Si suena el ding mientras lo tienes, te quemas. No se puede repetir y el grupo decide si una respuesta vale.</p>
@@ -612,16 +612,12 @@ let AC=null;
 function beep(f,d,type,vol){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const ding=()=>{beep(1320,1.2,'sine',.25);setTimeout(()=>beep(1760,1,'sine',.18),120)};
 
-const DEF={players:['Florin','Diana','Anamaria','Pedro'],burn:{},cow:{},bMode:'mix',hDecks:['Famosos','Películas','Animales','Acciones','Objetos'],hTime:60};
+const DEF={players:['Florin','Diana','Anamaria','Pedro'],burn:{},cow:{},bCats:['Cabe en...','No cabe','Comida','Casa','Fiesta','Famosos y marcas','Absurdas'],bLet:'aveces',bDur:'normal',hDecks:['Famosos','Películas','Animales','Acciones','Objetos'],hTime:60};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('recalentado')||'{}'))}catch(e){S=Object.assign({},DEF)}
 if(!Array.isArray(S.hDecks))S.hDecks=DEF.hDecks.slice();
 const save=()=>{try{localStorage.setItem('recalentado',JSON.stringify(S))}catch(e){}};
 
-const BOMB={
-cabe:['Algo que cabe en un microondas','Algo que cabe en un bolsillo','Algo que cabe en una mochila','Algo que cabe en la boca','Algo que cabe en una caja de zapatos','Algo que cabe en el maletero de un coche','Algo que cabe en una nevera','Algo que cabe en una taza','Algo que cabe en un bolso de mano','Algo que cabe en un sobre'],
-nocabe:['Algo que NUNCA meterías en un microondas','Algo más grande que una nevera','Algo que no cabe por una puerta','Algo que pesa más que tú','Algo que no cabe en un ascensor','Algo más pequeño que una hormiga'],
-todo:['Algo que se puede romper','Algo que huele mal','Algo que tiene ruedas','Algo que encuentras en un baño','Algo que es amarillo','Algo que hace ruido','Algo que se come con las manos','Algo que llevas a la playa','Algo que da miedo','Algo que se enchufa','Algo que tiene agujeros','Algo que se puede regalar a una suegra','Algo que pica','Algo que se derrite','Algo que flota','Una marca de coche','Un país de Europa','Una palabra en rumano','Un cantante español','Algo que hay en un gimnasio','Una excusa para llegar tarde','Algo que dirías en una primera cita','Algo que hay en Mercadona','Una cosa que haces borracho','Un insulto que no sea un taco','Una serie o película','Algo que se lleva en la cabeza','Un animal que no tendrías de mascota','Algo que tiene botones','Algo que da vergüenza que te pillen haciendo']
-};
+const BOMB={'Cabe en...': ['Algo que cabe en un microondas', 'Algo que cabe en un bolsillo', 'Algo que cabe en una mochila', 'Algo que cabe en la boca', 'Algo que cabe en una caja de zapatos', 'Algo que cabe en el maletero de un coche', 'Algo que cabe en una nevera', 'Algo que cabe en una taza', 'Algo que cabe en un bolso de mano', 'Algo que cabe en un sobre', 'Algo que cabe en una lavadora', 'Algo que cabe en un cajón', 'Algo que cabe en una maleta de cabina'], 'No cabe': ['Algo que NUNCA meterías en un microondas', 'Algo más grande que una nevera', 'Algo que no cabe por una puerta', 'Algo que pesa más que tú', 'Algo que no cabe en un ascensor', 'Algo más pequeño que una hormiga', 'Algo que no entra en un coche', 'Algo que no podrías levantar solo'], 'Comida': ['Algo que se come con las manos', 'Una fruta', 'Algo que lleva queso', 'Algo que se fríe', 'Una salsa', 'Algo que se come en Navidad', 'Algo que pides en un bar de tapas', 'Algo que nunca comerías', 'Una bebida sin alcohol', 'Algo que se come de postre', 'Algo que hay en un desayuno de hotel', 'Un plato típico de algún país'], 'Casa': ['Algo que encuentras en un baño', 'Algo que hay en una cocina', 'Algo que se enchufa', 'Algo que tiene botones', 'Algo que hay debajo de una cama', 'Algo que se guarda en el congelador', 'Algo que hay en un trastero', 'Algo que se rompe si se cae', 'Algo que hay en un dormitorio', 'Algo que se limpia con un trapo'], 'Fiesta': ['Una cosa que haces borracho', 'Una excusa para llegar tarde', 'Algo que dirías en una primera cita', 'Una canción para darlo todo', 'Una bebida con alcohol', 'Algo que llevas a una barbacoa', 'Algo que pasa en una boda', 'Un juego para beber', 'Algo que se pierde en una noche de fiesta', 'Una frase típica de borracho'], 'Famosos y marcas': ['Un cantante español', 'Un futbolista', 'Una marca de coche', 'Una marca de ropa', 'Un personaje de dibujos animados', 'Una app del móvil', 'Un youtuber o streamer', 'Una cadena de comida rápida', 'Una serie o película', 'Una marca de supermercado', 'Un actor o actriz'], 'Absurdas': ['Algo que da miedo', 'Algo que huele mal', 'Algo que pica', 'Algo que se derrite', 'Algo que flota', 'Algo que es amarillo', 'Algo que tiene agujeros', 'Algo que hace ruido', 'Algo que se puede regalar a una suegra', 'Algo que da vergüenza que te pillen haciendo', 'Un animal que no tendrías de mascota', 'Algo que nunca dirías en una entrevista de trabajo', 'Algo que llevarías a una isla desierta', 'Algo que se lleva en la cabeza', 'Algo que tiene ruedas'], 'España y Rumanía': ['Una ciudad de España', 'Una ciudad de Rumanía', 'Una palabra en rumano', 'Una comida típica española', 'Una comida típica rumana', 'Una fiesta popular', 'Un equipo de fútbol español', 'Algo típico de un pueblo', 'Algo que dice una abuela', 'Un cantante rumano'], 'Viajes': ['Un país de Europa', 'Algo que llevas en la maleta', 'Algo que hay en un aeropuerto', 'Una playa o una isla', 'Algo que compras de recuerdo', 'Un medio de transporte', 'Algo que se olvida en un hotel', 'Una capital del mundo', 'Un idioma', 'Algo que pasa en un viaje en avión']};
 const LETTERS='ABCDEFGLMPRST';
 const HEAD={
 'Famosos':['Rosalía','Messi','Cristiano Ronaldo','Shakira','Bad Bunny','Rafa Nadal','Ibai','Elon Musk','Taylor Swift','Julio Iglesias','Belén Esteban','Ana Obregón','Dani Rovira','Penélope Cruz','Antonio Banderas','David Bisbal','Lamine Yamal','Fernando Alonso','Inna','Simona Halep','Gheorghe Hagi','Nadia Comăneci','Michael Jackson','Kim Kardashian','La Pantoja','El Rubius','Aitana','Quevedo','Bizarrap','Papa Francisco'],
@@ -651,20 +647,22 @@ $('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addi').val
 
 /* BOMB */
 const B={};
-const MODES={mix:'Mezcla',cabe:'Cabe en...',nocabe:'No cabe',todo:'Libre',letra:'Con letra'};
+const DURS={corta:['Corta',20,40],normal:['Normal',40,75],larga:['Larga',70,120]};
+const LETS={no:'Sin letra',aveces:'A veces',siempre:'Siempre'};
 function bomb(){
-  stopAll();
-  $('bMode').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="chip${S.bMode===k?' on':''}" data-bm="${k}">${v}</button>`).join('');
+  stopAll();if(!Array.isArray(S.bCats))S.bCats=DEF.bCats.slice();if(!DURS[S.bDur])S.bDur='normal';if(!LETS[S.bLet])S.bLet='aveces';
+  $('bMode').innerHTML=Object.keys(BOMB).map(k=>`<button class="chip${S.bCats.includes(k)?' on':''}" data-bc="${esc(k)}">${esc(k)}</button>`).join('')
+   +`<div class="lbl" style="width:100%">Duración</div>`+Object.entries(DURS).map(([k,v])=>`<button class="chip${S.bDur===k?' on':''}" data-bd="${k}">${v[0]} (${v[1]} a ${v[2]} s)</button>`).join('')
+   +`<div class="lbl" style="width:100%">Letra obligatoria</div>`+Object.entries(LETS).map(([k,v])=>`<button class="chip${S.bLet===k?' on':''}" data-bl="${k}">${v}</button>`).join('');
   bScore();$('bSetup').style.display='block';$('bPlay').style.display='none';$('bRound').textContent='';
-  show('bomb',`<button class="btn" id="bStart">Encender</button>`);save();
+  show('bomb',S.bCats.length?`<button class="btn" id="bStart">Encender</button>`:`<button class="btn alt" disabled>Elige al menos una sección</button>`);save();
 }
 function bScore(){const r=S.players.map(p=>[p,S.burn[p]||0]).sort((a,b)=>b[1]-a[1]);$('bScore').innerHTML=r.map(([p,v])=>`<div class="tr">${esc(p)}<b>${v}</b></div>`).join('')}
 function bStart(){
-  const m=S.bMode;let pool=m==='cabe'?BOMB.cabe:m==='nocabe'?BOMB.nocabe:[].concat(BOMB.cabe,BOMB.nocabe,BOMB.todo);
-  if(m==='todo')pool=BOMB.todo;
-  const pr=rnd(pool);const letter=(m==='letra'||(m==='mix'&&Math.random()<.3))?rnd(LETTERS):'';
+  const pool=[].concat(...S.bCats.map(k=>BOMB[k]||[]));if(!pool.length)return;
+  const pr=rnd(pool);const letter=(S.bLet==='siempre'||(S.bLet==='aveces'&&Math.random()<.3))?rnd(LETTERS):'';
   $('bPrompt').innerHTML=`<small>Di</small><div class="big">${esc(pr)}</div>${letter?`<div class="let">que empiece por ${letter}</div>`:''}`;
-  B.i=Math.floor(Math.random()*S.players.length);B.len=14000+Math.random()*26000;B.st=Date.now();
+  B.i=Math.floor(Math.random()*S.players.length);const D=DURS[S.bDur];B.len=(D[1]+Math.random()*(D[2]-D[1]))*1000;B.st=Date.now();
   $('bHolder').textContent=S.players[B.i];$('bSetup').style.display='none';$('bPlay').style.display='block';
   show('bomb',`<button class="btn" id="bPass" style="min-height:90px;font-size:24px">¡Dicho! Pasar</button>`);
   const tick=()=>{const p=(Date.now()-B.st)/B.len;$('bHeat').style.width=Math.min(100,15+p*80)+'%';beep(p>.7?900:600,.05,'square',.05);clearTimeout(B.tk);B.tk=setTimeout(tick,Math.max(130,700-p*560))};
@@ -769,7 +767,9 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.go){({home,bomb,head,likely,truth,imp,amigos})[d.go]()}
   else if(d.del!=null){S.players.splice(+d.del,1);home()}
-  else if(d.bm){S.bMode=d.bm;bomb()}
+  else if(d.bc){const k=d.bc;S.bCats=S.bCats.includes(k)?S.bCats.filter(x=>x!==k):S.bCats.concat(k);bomb()}
+  else if(d.bd){S.bDur=d.bd;bomb()}
+  else if(d.bl){S.bLet=d.bl;bomb()}
   else if(d.hd){const k=d.hd;S.hDecks=S.hDecks.includes(k)?S.hDecks.filter(x=>x!==k):S.hDecks.concat(k);head()}
   else if(d.ht){S.hTime=+d.ht;head()}
   else if(d.tc)tCard(d.tc);
