@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border
     <button class="g" data-go="bomb"><svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="8" fill="#ffd21f"/><rect x="10" y="18" width="32" height="28" rx="4" fill="#ff6a1f"/><rect x="46" y="18" width="9" height="6" rx="2" fill="#111"/><circle cx="50" cy="36" r="4" fill="#111"/></svg><div><b>Pasa el microondas</b><small>Di algo que cumpla la frase y pásalo. Si suena el ding en tus manos, te quemas.</small></div></button>
     <button class="g" data-go="head"><svg viewBox="0 0 64 64"><circle cx="32" cy="40" r="20" fill="#fff6d6"/><rect x="14" y="4" width="36" height="22" rx="5" fill="#4cc3ff"/><text x="32" y="20" font-size="12" text-anchor="middle" font-family="Bowlby One" fill="#111">¿?</text><circle cx="25" cy="40" r="3" fill="#111"/><circle cx="39" cy="40" r="3" fill="#111"/></svg><div><b>En la frente</b><small>El móvil en tu frente. Los demás te lo explican sin decir la palabra.</small></div></button>
     <button class="g" data-go="likely"><svg viewBox="0 0 64 64"><path d="M8 40l26-8 4 10-26 8z" fill="#ffd21f"/><circle cx="46" cy="24" r="12" fill="#ff6a1f"/><path d="M40 22h12M46 16v12" stroke="#111" stroke-width="4"/></svg><div><b>¿Quién es más probable?</b><small>Cuenta atrás y todos señaláis a la vez. Sin piedad.</small></div></button>
-    <button class="g" data-go="truth"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="30" height="42" rx="6" fill="#5cff8a" transform="rotate(-10 21 31)"/><rect x="28" y="10" width="30" height="42" rx="6" fill="#ff6a1f" transform="rotate(10 43 31)"/></svg><div><b>Verdad o reto</b><small>Por turnos. Quien se raja suma un punto de cobarde.</small></div></button>
+    <button class="g" data-go="truth"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="30" height="42" rx="6" fill="#5cff8a" transform="rotate(-10 21 31)"/><rect x="28" y="10" width="30" height="42" rx="6" fill="#ff6a1f" transform="rotate(10 43 31)"/></svg><div><b>Verdad o reto</b><small>Por turnos. Eliges verdad o reto, o dejas que decida el móvil.</small></div></button>
     <button class="g" data-go="amigos"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="30" height="42" rx="5" fill="#ff6a1f" transform="rotate(-12 23 29)"/><rect x="24" y="12" width="32" height="44" rx="5" fill="#ffd21f"/><path d="M32 30h16M32 38h12" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="22" r="3" fill="#111"/></svg><div><b>Amigos de mierda</b><small>Sale una pregunta, señaláis a la vez y el más votado se queda la carta. Con 5, coronado.</small></div></button>
     <button class="g" data-go="imp"><svg viewBox="0 0 64 64"><path d="M14 58c0-16 8-26 18-26s18 10 18 26z" fill="#2a1a30"/><circle cx="32" cy="24" r="14" fill="#fff6d6"/><rect x="18" y="18" width="28" height="9" rx="4.5" fill="#ff3d47"/><path d="M12 16h40l-5-10H17z" fill="#111"/></svg><div><b>El Impostor</b><small>Todos tienen la palabra menos uno. Que no se note quién.</small></div></button>
   </div>
@@ -204,8 +204,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border
   <button class="back" data-go="home">Volver</button>
   <div class="top"><h2 style="font-size:28px">Verdad o reto</h2></div>
   <div id="tBox"></div>
-  <div class="lbl">Cobardes</div>
-  <div class="tbl" id="tScore"></div>
 </section>
 
 </div>
@@ -759,10 +757,10 @@ function amCrown(p){ding();vib([300,100,300,100,600]);const why=(S.am.cards[p]||
 /* TRUTH */
 const T={i:0,t:[],d:[]};
 function truth(){stopAll();tTurn()}
-function tTurn(){const p=S.players[T.i%S.players.length];$('tBox').innerHTML=`<div class="tt"><small>Le toca a</small><h2>${esc(p)}</h2></div><div class="vr"><button style="background:var(--g)" data-tc="v">Verdad</button><button style="background:var(--o)" data-tc="r">Reto</button></div><div style="margin-top:10px"><button class="chip" data-tc="x">Me la juego: que elija el móvil</button></div>`;tScore();show('truth','')}
+function tTurn(){const p=S.players[T.i%S.players.length];$('tBox').innerHTML=`<div class="tt"><small>Le toca a</small><h2>${esc(p)}</h2></div><div class="vr"><button style="background:var(--g)" data-tc="v">Verdad</button><button style="background:var(--o)" data-tc="r">Reto</button></div><div style="margin-top:10px"><button class="chip" data-tc="x">Me la juego: que elija el móvil</button></div>`;show('truth','')}
 function tCard(k){if(k==='x')k=Math.random()<.5?'v':'r';const src=k==='v'?'t':'d';if(!T[src].length)T[src]=shuf(k==='v'?TRUTH:DARE);const txt=T[src].pop();const p=S.players[T.i%S.players.length];
   $('tBox').innerHTML=`<div class="tt"><small>${esc(p)}</small></div><div class="tcard" style="background:${k==='v'?'var(--g)':'var(--o)'}"><small>${k==='v'?'Verdad':'Reto'}</small><p>${esc(txt)}</p></div>`;
-  show('truth',`<button class="btn" id="tDone">Hecho</button><button class="btn alt" id="tCow">Me rajo</button>`)}
+  show('truth',`<button class="btn" id="tDone">Hecho, siguiente</button>`)}
 function tScore(){$('tScore').innerHTML=S.players.map(p=>[p,S.cow[p]||0]).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<div class="tr">${esc(p)}<b>${v}</b></div>`).join('')}
 
 function imp(){stopAll();const w=$('impW');if(!w.querySelector('iframe')){const fr=document.createElement('iframe');fr.title='El Impostor';fr.srcdoc=$('impSrc').textContent.replace(/<\\\/script/g,'</'+'script');w.appendChild(fr)}w.classList.add('on');document.body.style.overflow='hidden'}
