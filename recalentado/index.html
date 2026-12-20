@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Recalentado</title>
-<meta name="claude:search" content="Pack de juegos de fiesta para jugar en grupo con un solo móvil. Incluye pasa la bomba con frases tipo algo que cabe en un microondas, adivina la palabra en la frente, quién es más probable que, verdad o reto y el impostor. Estilo negro y amarillo con display de microondas.">
+<meta name="claude:search" content="Pack de juegos de fiesta para jugar en grupo con un solo móvil. Incluye pasa la bomba con frases tipo algo que cabe en un microondas, adivina la palabra en la frente, quién es más probable que, verdad o reto, amigos de mierda y el impostor. Estilo negro y amarillo con display de microondas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -66,13 +66,14 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border
     <div class="win"><div class="plate"></div><h1>Recalentado</h1></div>
     <div class="ctl"><div class="disp led" id="clock">00:00</div><i></i><i></i><i></i><div class="knob"></div></div>
   </div>
-  <p class="sub">Cinco juegos para un solo móvil. Se pasa, se grita y alguien acaba quemado.</p>
+  <p class="sub">Seis juegos para un solo móvil. Se pasa, se grita y alguien acaba quemado.</p>
 
   <div class="games">
     <button class="g" data-go="bomb"><svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="8" fill="#ffd21f"/><rect x="10" y="18" width="32" height="28" rx="4" fill="#ff6a1f"/><rect x="46" y="18" width="9" height="6" rx="2" fill="#111"/><circle cx="50" cy="36" r="4" fill="#111"/></svg><div><b>Pasa el microondas</b><small>Di algo que cumpla la frase y pásalo. Si suena el ding en tus manos, te quemas.</small></div></button>
     <button class="g" data-go="head"><svg viewBox="0 0 64 64"><circle cx="32" cy="40" r="20" fill="#fff6d6"/><rect x="14" y="4" width="36" height="22" rx="5" fill="#4cc3ff"/><text x="32" y="20" font-size="12" text-anchor="middle" font-family="Bowlby One" fill="#111">¿?</text><circle cx="25" cy="40" r="3" fill="#111"/><circle cx="39" cy="40" r="3" fill="#111"/></svg><div><b>En la frente</b><small>El móvil en tu frente. Los demás te lo explican sin decir la palabra.</small></div></button>
     <button class="g" data-go="likely"><svg viewBox="0 0 64 64"><path d="M8 40l26-8 4 10-26 8z" fill="#ffd21f"/><circle cx="46" cy="24" r="12" fill="#ff6a1f"/><path d="M40 22h12M46 16v12" stroke="#111" stroke-width="4"/></svg><div><b>¿Quién es más probable?</b><small>Cuenta atrás y todos señaláis a la vez. Sin piedad.</small></div></button>
     <button class="g" data-go="truth"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="30" height="42" rx="6" fill="#5cff8a" transform="rotate(-10 21 31)"/><rect x="28" y="10" width="30" height="42" rx="6" fill="#ff6a1f" transform="rotate(10 43 31)"/></svg><div><b>Verdad o reto</b><small>Por turnos. Quien se raja suma un punto de cobarde.</small></div></button>
+    <button class="g" data-go="amigos"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="30" height="42" rx="5" fill="#ff6a1f" transform="rotate(-12 23 29)"/><rect x="24" y="12" width="32" height="44" rx="5" fill="#ffd21f"/><path d="M32 30h16M32 38h12" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="22" r="3" fill="#111"/></svg><div><b>Amigos de mierda</b><small>Sale una pregunta, señaláis a la vez y el más votado se queda la carta. Con 5, coronado.</small></div></button>
     <button class="g" data-go="imp"><svg viewBox="0 0 64 64"><path d="M14 58c0-16 8-26 18-26s18 10 18 26z" fill="#2a1a30"/><circle cx="32" cy="24" r="14" fill="#fff6d6"/><rect x="18" y="18" width="28" height="9" rx="4.5" fill="#ff3d47"/><path d="M12 16h40l-5-10H17z" fill="#111"/></svg><div><b>El Impostor</b><small>Todos tienen la palabra menos uno. Que no se note quién.</small></div></button>
   </div>
 
@@ -172,6 +173,33 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border
 .tcard small{font-weight:700;opacity:.6}
 .tcard p{font-size:22px;font-weight:700;margin:8px 0 0}
 </style>
+<style>
+.amq{margin-top:10px;border-radius:26px;padding:26px 18px;text-align:center;background:var(--ink);color:#111;position:relative;min-height:38vh;display:grid;place-items:center;animation:deal .35s ease}
+@keyframes deal{from{transform:translateY(30px) rotate(-6deg);opacity:0}}
+.amq.spicy{background:#ff4d6d;color:#fff}
+.amq .big{font-size:clamp(24px,7.4vw,34px)}
+.amq .sp{position:absolute;top:14px;left:0;right:0;font-weight:700;font-size:13px;opacity:.7}
+.amq .tag{display:inline-block;margin-top:14px;background:#111;color:var(--y);border-radius:10px;padding:4px 12px;font-weight:700}
+.amq .tag small{display:block;color:var(--ink);font-weight:600;opacity:.8}
+.avg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.avg button{background:var(--pan);border:2px solid var(--line);border-radius:18px;min-height:64px;font-weight:700;font-size:17px}
+.avg button.on{border-color:var(--y);background:#3a3410}
+.lead{display:grid;gap:8px;margin-top:10px}
+.ld{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:10px;align-items:center;font-weight:600}
+.ld .bar{display:flex;gap:4px}
+.ld .bar i{flex:1;height:22px;border-radius:5px;background:#2b2a22}
+.ld .bar i.f{background:var(--o)}
+.crown{text-align:center;padding-top:3vh}
+.crown h2{font-size:clamp(40px,13vw,64px);color:var(--o)}
+.crown .why{text-align:left;margin-top:16px;display:grid;gap:8px}
+.crown .why div{background:var(--pan);border-left:4px solid var(--o);border-radius:10px;padding:10px 12px;font-size:15px}
+</style>
+<section class="scr" id="s-amigos">
+  <button class="back" data-go="home">Volver</button>
+  <div class="top"><h2 style="font-size:28px">Amigos de mierda</h2><span class="hot" id="amRnd"></span></div>
+  <div id="amBox"></div>
+</section>
+
 <section class="scr" id="s-truth">
   <button class="back" data-go="home">Volver</button>
   <div class="top"><h2 style="font-size:28px">Verdad o reto</h2></div>
@@ -605,12 +633,14 @@ const HEAD={
 'Objetos':['Tostadora','Aspiradora','Paraguas','Cepillo de dientes','Despertador','Calculadora','Tenedor','Martillo','Patinete','Almohada','Bañera','Ventilador','Microondas','Mando de la tele','Secador','Botijo','Trampolín','Escoba','Calcetín','Peluca','Ataúd','Lavadora','Gafas de buceo','Corcho','Sacacorchos','Linterna','Hucha','Brújula','Semáforo','Grúa']
 };
 const hPool=()=>[].concat(...S.hDecks.map(k=>(HEAD[k]||[]).map(w=>[w,k])));
-const LIKELY=['quedarse dormido en el cine', 'perder el móvil y llamarse a sí mismo para encontrarlo', 'comerse lo que se cae al suelo', 'hablar solo por la calle', 'saludar a alguien que no le estaba saludando a él', 'tropezar con algo que no existe', 'llevar la ropa del revés sin darse cuenta', 'pedir lo mismo de siempre en el restaurante', 'quemar el agua al cocinar', 'bailar en el supermercado', 'asustarse con su propio reflejo', 'dejarse las llaves dentro del coche', 'reírse de su propio chiste antes de terminarlo', 'cantar en la ducha a pleno pulmón', 'echarse la siesta más larga', 'hacerse un selfie con un famoso por la calle', 'perderse con el GPS puesto', 'comerse un plato entero de croquetas solo', 'llegar tarde por estar eligiendo ropa', 'adoptar diez gatos', 'ganar un concurso de comer pizza', 'empezar una dieta el lunes y dejarla el martes', 'pedir comida a domicilio estando al lado del restaurante', 'hablarle a las plantas', 'sobrevivir en una isla desierta con una cuchara', 'ponerse a llorar con un anuncio', 'hacerse fan de una serie turca', 'dormirse en el sofá con la tele puesta', 'confundir la sal con el azúcar', 'olvidar a qué ha venido a la cocina', 'sacar un 10 en un examen sin estudiar', 'ser el primero en apuntarse a bailar en una boda', 'mandar un mensaje al grupo equivocado', 'hacer de DJ sin que nadie se lo pida', 'ir en pijama a comprar el pan', 'ser abducido por extraterrestres', 'comprar algo en la teletienda', 'quedarse atascado en un tobogán', 'ganar a todos al Mario Kart', 'pedir perdón a un mueble después de chocarse', 'convertirse en influencer de memes', 'acabar bailando encima de una mesa', 'reírse en el momento más serio', 'comerse el postre antes que la comida', 'perderse en Ikea'];
+const LIKELY=['ligar con alguien en un funeral', 'enamorarse del camarero en una cena', 'mandar un audio borracho a las 4 de la mañana y no acordarse', 'acabar besando a alguien en la boda de un primo', 'tener más matches en Tinder que amigos', 'quedarse en ropa interior en una fiesta por una apuesta', 'despertarse en otra ciudad sin saber cómo llegó', 'ser pillado haciendo algo raro por sus padres', 'ligar en la cola del Mercadona', 'hacer un striptease en un karaoke', 'llevar el condón en la cartera desde 2019', 'tener una cita a ciegas y escaparse por el baño', 'enamorarse de alguien por cómo escribe por WhatsApp', 'acabar la noche comiéndose un kebab a solas en un portal', 'ser el primero en quitarse la camiseta en una fiesta', 'coquetear con el policía que le para', 'fingir que sabe bailar bachata para ligar', 'volver a casa sin un zapato', "mandar un 'jajaja' sin haberse reído", 'hacer el ridículo delante de su crush', 'dejar en visto a su madre', 'presumir de algo que no ha hecho nunca', 'ser el que más cuernos de reno se pone en Navidad', 'ser descubierto stalkeando y dar like a una foto de hace 3 años', 'hacerse un tatuaje en un viaje y no recordar por qué', 'quedarse dormido en pleno acto romántico', 'gastarse 100 euros en una noche y no saber en qué', 'ser el alma de la fiesta y desaparecer a las 12', 'pedir el número a alguien y apuntarlo mal', "decir 'te quiero' en la primera semana", 'llorar con una canción de Camela', 'ser deportado de un país por hacer el tonto', 'tener un apodo vergonzoso en su pueblo', 'mentir sobre su altura en una app de citas', 'ligar usando frases de reguetón', 'ser el que más tarda en arreglarse para salir', 'comerse lo que ha sobrado de los platos de los demás', 'hacerse influencer de mascotas', 'perder una apuesta y tener que raparse', 'tirarse a una piscina vestido', 'ganar un concurso de bailar perreo', 'acabar en una despedida de soltero que no era la suya', 'ligar con alguien que resulta ser primo lejano', 'ser el último en enterarse de un cotilleo', 'pedir comida a domicilio estando al lado del restaurante', 'hablarle a las plantas', 'perderse en Ikea', 'pedir perdón a un mueble después de chocarse', 'mandar un mensaje al grupo equivocado', 'ser abducido por extraterrestres', 'ir en pijama a comprar el pan', 'acabar bailando encima de una mesa', 'reírse en el momento más serio', 'quedarse dormido en el cine', 'empezar una dieta el lunes y dejarla el martes'];
+const AMQ=[['En un apocalipsis zombi, ¿quién se convierte primero?', 0], ['¿Quién llegaría tarde a su propia boda?', 0], ['¿Quién te vendería por un bocadillo de calamares?', 0], ['¿Quién se perdería en su propio barrio?', 0], ['¿Quién contaría tu secreto en menos de 24 horas?', 0], ['¿Quién se quedaría con el último trozo de pizza sin preguntar?', 0], ['¿Quién sobreviviría menos en un reality de supervivencia?', 0], ['¿Quién se iría de la fiesta sin despedirse?', 0], ['¿Quién tiene el peor gusto musical?', 0], ['¿Quién te pediría dinero y no te lo devolvería?', 0], ['¿Quién acabaría en la tele por algo ridículo?', 0], ['¿Quién es el peor conductor del grupo?', 0], ['¿Quién haría trampas jugando a las cartas?', 0], ['¿Quién se ríe más de sus propios chistes?', 0], ['¿Quién sería el peor compañero de piso?', 0], ['¿Quién se pasa el día mirando el móvil en las quedadas?', 0], ['¿Quién tardaría más en contestar un WhatsApp importante?', 0], ['¿Quién se comería tu comida de la nevera?', 0], ['¿Quién es el más dramático del grupo?', 0], ['¿Quién se quejaría hasta en el paraíso?', 0], ['¿Quién sería el peor presidente del Gobierno?', 0], ['¿Quién te abandonaría primero en una pelea?', 0], ['¿Quién se cree que canta bien y no?', 0], ['¿Quién tiene más pinta de tener un hijo secreto en otro país?', 0], ['¿Quién sería el primero en morir en una peli de miedo?', 0], ['¿Quién sería un influencer insoportable?', 0], ['¿Quién se pondría a llorar si pierde al parchís?', 0], ['¿Quién tiene la peor letra?', 0], ['¿Quién se dormiría en tu cumpleaños?', 0], ['¿Quién elegiría el peor restaurante para cenar?', 0], ['¿Quién es el más rata pagando?', 0], ["¿Quién es el que siempre dice 'última y nos vamos' y nunca se va?", 0], ['¿Quién ha mentido más en esta mesa?', 0], ['¿Quién sería un cuñado de manual?', 0], ['¿Quién te dejaría tirado por un plan mejor?', 0], ['¿Quién liga más sin esforzarse?', 1], ['¿Quién tiene el historial de citas más desastroso?', 1], ['¿Quién es el que más se arregla para ir a ver a su crush?', 1], ['¿Quién manda mensajes a las 3 de la mañana?', 1], ['¿Quién besaría a un desconocido por una apuesta?', 1], ['¿Quién tiene más pinta de tener Tinder ahora mismo?', 1], ['¿Quién es el peor ligando?', 1], ['¿Quién acabaría en la cama de alguien en una boda?', 1], ['¿Quién tiene la ropa interior más fea?', 1], ['¿Quién es el más celoso del grupo?', 1], ['¿Quién se enamora a la primera?', 1], ['¿Quién haría un desnudo por 1.000 euros?', 1], ['¿Quién es el que más fantasma va cuando sale de fiesta?', 1], ['¿Quién ha tenido el beso más incómodo?', 1], ['¿Quién se pondría el disfraz más atrevido en Carnaval?', 1], ['¿Quién sería el primero en entrar a un jacuzzi con desconocidos?', 1], ['¿Quién tiene más pinta de haberse liado con alguien del trabajo?', 1], ['¿Quién se pone más tonto cuando bebe?', 1], ['¿Quién tiene el pasado más turbio en las vacaciones de verano?', 1], ['¿Quién se vendría arriba en una despedida de soltero?', 1]];
+const AMS=[['DOBLE', 'Quien se la lleve suma 2 cartas'], ['REGALO', 'Quien se la lleve se la pasa a quien quiera'], ['INDULTO', 'Quien se la lleve se quita una de sus cartas']];
 const TRUTH=['¿Cuál es la mentira más gorda que has dicho a alguien de esta mesa?','¿Cuál es la comida más rara que te ha gustado?','¿Cuál es el peor corte de pelo que has llevado?','¿Cuál ha sido tu peor cita?','¿Qué es lo que más te molesta de la persona de tu derecha?','¿Qué superpoder inútil te gustaría tener?','¿Cuál es tu mayor miedo absurdo?','¿Qué has hecho por dinero de lo que te arrepientas?','¿Cuál es la canción que más vergüenza te da que te guste?','¿A quién de aquí llamarías si te detienen?','¿Qué es lo más infantil que sigues haciendo?','¿Cuál es el peor regalo que te han hecho y quién te lo hizo?','¿Qué secreto has guardado más tiempo?','¿Cuál es tu crush famoso más vergonzoso?','¿Qué opinas de verdad de la última foto de perfil de alguien de aquí?','¿Has fingido estar enfermo para no ir a algo? ¿A qué?','¿Qué canción escuchas a escondidas?','Si fueras un animal, ¿cuál serías y por qué?','¿Qué harías si fueras invisible un día?','¿Qué es lo último que te ha hecho llorar?'];
 const DARE=['Haz de estatua durante una ronda entera sin reírte','Imita a alguien de la mesa hasta que adivinen quién es','Habla con acento argentino durante 3 rondas','Haz 15 sentadillas mientras cantas','Canta el estribillo de una canción cambiando la letra por cosas de comida','Deja que alguien te haga un peinado','Haz tu mejor cara de anuncio de champú','Di un piropo a cada jugador','Baila sin música 30 segundos','Narra lo que hace el jugador de tu izquierda como si fuera un documental de animales','Habla en rumano (o inténtalo) hasta tu próximo turno','Haz tu mejor imitación de un presentador de telediario','Deja que te pinten un bigote','Cuenta un chiste malo; si nadie se ríe, otro reto','Bebe un vaso de agua sin usar las manos','Pon voz de bebé hasta tu próximo turno','Habla como un robot hasta tu próximo turno','Haz una declaración de amor a la nevera','Di el abecedario al revés lo más rápido que puedas','Camina como un pingüino hasta la puerta y vuelve'];
 
 function show(id,dock){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('dock').innerHTML=dock||'';scrollTo(0,0)}
-function stopAll(){clearTimeout(B.t);clearInterval(B.tk);clearInterval(H.iv);clearInterval(L.iv)}
+function stopAll(){clearTimeout(B.t);clearInterval(B.tk);clearInterval(H.iv);clearInterval(L.iv);clearInterval(A.iv)}
 
 /* HOME */
 function home(){
@@ -690,6 +720,42 @@ function lkCard(){if(!L.deck.length)L.deck=shuf(LIKELY);L.cur=L.deck.pop();$('lk
 function lkGo(){let c=3;const draw=()=>{$('lkCard').innerHTML=`<div><small>${esc(L.cur)}</small><div class="cd">${c||'¡YA!'}</div></div>`;beep(c?520:1040,.15,'square',.1);if(!c)vib(200)};draw();show('likely','');
   L.iv=setInterval(()=>{c--;draw();if(c<=0){clearInterval(L.iv);setTimeout(()=>show('likely',`<button class="btn" id="lkNext">Siguiente</button><button class="btn alt" data-go="home">Salir</button>`),700)}},800)}
 
+/* AMIGOS */
+const A={deck:[],iv:null,sel:[]};
+function amigos(){stopAll();if(!S.am)S.am={cards:{},target:5,spicy:true};amSetup()}
+function amLeader(){const t=S.am.target;return S.players.map(p=>[p,(S.am.cards[p]||[]).length]).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<div class="ld"><span>${esc(p)}</span><div class="bar">${Array.from({length:t},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div><b>${n}</b></div>`).join('')}
+function amSetup(){const total=Object.values(S.am.cards).reduce((a,c)=>a+c.length,0);
+  $('amRnd').textContent='';
+  $('amBox').innerHTML=`<p style="color:var(--mut);margin:6px 0 0">Sale una pregunta. Contáis hasta tres y todos señaláis a la vez. El más votado se queda la carta. Quien junte ${S.am.target} cartas es coronado Amigo de mierda.</p>
+  <div class="lbl">Cartas para perder</div><div class="chips">${[3,5,7].map(n=>`<button class="chip${S.am.target===n?' on':''}" data-amt="${n}">${n}</button>`).join('')}</div>
+  <div class="lbl">Preguntas</div><div class="chips"><button class="chip${!S.am.spicy?' on':''}" data-ams="0">Normales</button><button class="chip${S.am.spicy?' on':''}" data-ams="1">Con picantes</button></div>
+  <div class="lbl">Cartas especiales</div><div style="color:var(--mut);font-size:15px">${AMS.map(s=>`<b style="color:var(--y)">${s[0]}</b>: ${esc(s[1].toLowerCase())}`).join('<br>')}</div>
+  <div class="lbl">Marcador</div><div class="lead">${amLeader()}</div>`;
+  show('amigos',`<button class="btn" id="amNext">${total?'Seguir':'Repartir'}</button>${total?'<button class="btn alt" id="amReset">Nueva partida</button>':''}`);save()}
+function amDraw(){const pool=AMQ.filter(q=>S.am.spicy||!q[1]);if(!A.deck.length)A.deck=shuf(pool);const q=A.deck.pop();const sp=Math.random()<.18?rnd(AMS):null;A.cur={q:q[0],hot:q[1],sp};A.sel=[];
+  $('amRnd').textContent='';
+  $('amBox').innerHTML=`<div class="amq${q[1]?' spicy':''}"><span class="sp">${q[1]?'Picante':'Carta'}</span><div><div class="big">${esc(q[0])}</div>${sp?`<div class="tag">${sp[0]}<small>${esc(sp[1])}</small></div>`:''}</div></div>`;
+  show('amigos',`<button class="btn" id="amCount">3, 2, 1... ¡señalad!</button>`)}
+function amCount(){let c=3;const box=$('amBox');const q=A.cur.q;
+  const draw=()=>{box.innerHTML=`<div class="amq${A.cur.hot?' spicy':''}"><div><div style="font-weight:700;opacity:.7">${esc(q)}</div><div class="cd">${c||'¡YA!'}</div></div></div>`;beep(c?520:1040,.15,'square',.1);if(!c)vib(250)};
+  draw();show('amigos','');
+  A.iv=setInterval(()=>{c--;draw();if(c<=0){clearInterval(A.iv);setTimeout(amVote,900)}},800)}
+function amVote(){$('amBox').innerHTML=`<div class="amq${A.cur.hot?' spicy':''}" style="min-height:0;padding:16px"><div style="font-weight:700">${esc(A.cur.q)}</div></div><div class="lbl">¿Quién ha tenido más dedos? Si hay empate, marcad a los empatados.</div><div class="avg">${S.players.map(p=>`<button data-amv="${esc(p)}" class="${A.sel.includes(p)?'on':''}">${esc(p)}</button>`).join('')}</div>`;
+  show('amigos',`<button class="btn" id="amOk" ${A.sel.length?'':'disabled style="opacity:.4"'}>${A.sel.length?'Se la lleva '+esc(A.sel.join(' y ')):'Marca al más votado'}</button>`)}
+function give(p,n){S.am.cards[p]=S.am.cards[p]||[];for(let i=0;i<n;i++)S.am.cards[p].push(A.cur.q)}
+function amOk(){const sp=A.cur.sp&&A.cur.sp[0];
+  if(sp==='REGALO'&&A.sel.length===1){const from=A.sel[0];$('amBox').innerHTML=`<div class="lbl">${esc(from)}, ¿a quién le regalas la carta?</div><div class="avg">${S.players.filter(p=>p!==from).map(p=>`<button data-amg="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;show('amigos','');return}
+  if(sp==='INDULTO'){A.sel.forEach(p=>{const c=S.am.cards[p]||[];if(c.length)c.pop()});amAfter(A.sel.map(esc).join(' y ')+' se quita una carta');return}
+  A.sel.forEach(p=>give(p,sp==='DOBLE'?2:1));amAfter(A.sel.map(esc).join(' y ')+(sp==='DOBLE'?' suma dos cartas':' se queda la carta'))}
+function amAfter(msg){save();vib(60);beep(300,.25,'sawtooth',.1);
+  const loser=S.players.find(p=>(S.am.cards[p]||[]).length>=S.am.target);
+  if(loser)return amCrown(loser);
+  $('amBox').innerHTML=`<div class="prompt" style="margin-top:12px"><div class="big" style="font-size:26px">${msg}</div></div><div class="lbl">Marcador</div><div class="lead">${amLeader()}</div>`;
+  show('amigos',`<button class="btn" id="amNext">Siguiente carta</button>`)}
+function amCrown(p){ding();vib([300,100,300,100,600]);const why=(S.am.cards[p]||[]);
+  $('amBox').innerHTML=`<div class="crown"><small style="color:var(--mut);font-weight:700">Y el amigo de mierda es</small><h2>${esc(p)}</h2><div class="why">${why.map(q=>`<div>${esc(q)}</div>`).join('')}</div><div class="lbl">Clasificación final</div><div class="lead">${amLeader()}</div></div>`;
+  S.am.cards={};save();show('amigos',`<button class="btn" id="amNext">Revancha</button><button class="btn alt" data-go="home">Salir</button>`)}
+
 /* TRUTH */
 const T={i:0,t:[],d:[]};
 function truth(){stopAll();tTurn()}
@@ -703,12 +769,20 @@ function imp(){stopAll();const w=$('impW');if(!w.querySelector('iframe')){const 
 $('impX').addEventListener('click',()=>{$('impW').classList.remove('on');document.body.style.overflow='';home()});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(d.go){({home,bomb,head,likely,truth,imp})[d.go]()}
+  if(d.go){({home,bomb,head,likely,truth,imp,amigos})[d.go]()}
   else if(d.del!=null){S.players.splice(+d.del,1);home()}
   else if(d.bm){S.bMode=d.bm;bomb()}
   else if(d.hd){const k=d.hd;S.hDecks=S.hDecks.includes(k)?S.hDecks.filter(x=>x!==k):S.hDecks.concat(k);head()}
   else if(d.ht){S.hTime=+d.ht;head()}
   else if(d.tc)tCard(d.tc);
+  else if(d.amt){S.am.target=+d.amt;amSetup()}
+  else if(d.ams!=null){S.am.spicy=d.ams==='1';A.deck=[];amSetup()}
+  else if(d.amv){const p=d.amv;A.sel=A.sel.includes(p)?A.sel.filter(x=>x!==p):A.sel.concat(p);amVote()}
+  else if(d.amg){give(d.amg,1);amAfter(esc(A.sel[0])+' le regala la carta a '+esc(d.amg))}
+  else if(t.id==='amNext')amDraw();
+  else if(t.id==='amReset'){S.am.cards={};amSetup()}
+  else if(t.id==='amCount')amCount();
+  else if(t.id==='amOk'){if(A.sel.length)amOk()}
   else if(t.id==='bStart'){if(S.players.length<2)return;bStart()}
   else if(t.id==='bPass')bPass();
   else if(t.id==='hStart'){askTilt();hStart()}
