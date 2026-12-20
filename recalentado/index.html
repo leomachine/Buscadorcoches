@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recalentado</title>
+<meta name="claude:search" content="Pack de juegos de fiesta para jugar en grupo con un solo móvil. Incluye pasa la bomba con frases tipo algo que cabe en un microondas, adivina la palabra en la frente, quién es más probable que, verdad o reto y el impostor. Estilo negro y amarillo con display de microondas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0c;--pan:#1c1c18;--ink:#fff6d6;--mut:#a8a28a;--y:#ffd21f;--o:#ff6a1f;--g:#5cff8a;--b:#4cc3ff;--line:#33322a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.02;margin:0}
+.led{font-family:VT323,monospace}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border-radius:14px}
+.app{max-width:540px;margin:0 auto;padding:16px 16px 120px}
+.scr{display:none}.scr.on{display:block;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:scale(.98)}}
+.btn{display:block;width:100%;background:var(--y);color:#111;font-weight:700;font-size:18px;padding:14px;box-shadow:0 6px 0 #a88600}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a88600}
+.btn.alt{background:var(--pan);color:var(--ink);box-shadow:0 6px 0 #000;border:1px solid var(--line)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
+.dock>div{max-width:540px;margin:0 auto;display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.lbl{color:var(--mut);font-size:14px;font-weight:600;margin:22px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--pan);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600;min-height:44px}
+.chip.on{background:var(--y);color:#111;border-color:var(--y)}
+.back{background:none;color:var(--mut);font-weight:600;min-height:40px;padding:0;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.oven{margin:6px 0 4px;background:#2a2a24;border-radius:26px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;box-shadow:inset 0 -6px 0 #1a1a16}
+.win{position:relative;border-radius:16px;background:radial-gradient(circle at 50% 60%,#ffcf4a 0,#ff8a1f 45%,#5a2a08 100%);overflow:hidden;min-height:160px;display:grid;place-items:center}
+.win::after{content:"";position:absolute;inset:0;background:radial-gradient(#0003 1.5px,transparent 2px) 0 0/9px 9px}
+.win{container-type:inline-size}
+.win h1{position:relative;z-index:1;font-size:22px;font-size:9.5cqw;color:#1a0c02;text-align:center;padding:0 6px;white-space:nowrap}
+.plate{position:absolute;bottom:14px;left:50%;width:70%;height:16px;margin-left:-35%;border-radius:50%;background:#0002;animation:spin 4s linear infinite}
+@keyframes spin{50%{transform:scaleX(.6)}}
+.ctl{display:grid;gap:8px;align-content:start}
+.disp{background:#0b130c;border-radius:8px;color:var(--g);font-size:34px;text-align:center;line-height:1.2;text-shadow:0 0 8px #5cff8a88}
+.knob{width:54px;height:54px;border-radius:50%;margin:4px auto 0;background:conic-gradient(#555,#222,#555,#222,#555);border:4px solid #3a3a32}
+.ctl i{display:block;height:10px;border-radius:5px;background:#3a3a32}
+.sub{color:var(--mut);margin:10px 2px 0}
+.games{display:grid;gap:12px;margin-top:18px}
+.g{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--pan);border:1px solid var(--line);padding:14px;border-radius:20px}
+.g:active{transform:scale(.98)}
+.g svg{width:64px;height:64px}
+.g b{display:block;font-family:"Bowlby One";font-weight:400;font-size:20px}
+.g small{color:var(--mut);font-size:14px}
+.pl{display:flex;flex-wrap:wrap;gap:8px}
+.pp{display:flex;align-items:center;gap:6px;background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 14px;font-weight:600}
+.pp button{min-height:34px;width:34px;border-radius:50%;background:#2b2a22;color:var(--mut)}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;font:inherit;font-size:16px;background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:48px}
+.add button{background:var(--ink);color:#111;font-weight:700;padding:0 18px}
+.ext{display:block;margin-top:12px;color:var(--y);font-weight:600}
+</style>
+<section class="scr on" id="s-home">
+  <div class="oven">
+    <div class="win"><div class="plate"></div><h1>Recalentado</h1></div>
+    <div class="ctl"><div class="disp led" id="clock">00:00</div><i></i><i></i><i></i><div class="knob"></div></div>
+  </div>
+  <p class="sub">Cinco juegos para un solo móvil. Se pasa, se grita y alguien acaba quemado.</p>
+
+  <div class="games">
+    <button class="g" data-go="bomb"><svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="8" fill="#ffd21f"/><rect x="10" y="18" width="32" height="28" rx="4" fill="#ff6a1f"/><rect x="46" y="18" width="9" height="6" rx="2" fill="#111"/><circle cx="50" cy="36" r="4" fill="#111"/></svg><div><b>Pasa el microondas</b><small>Di algo que cumpla la frase y pásalo. Si suena el ding en tus manos, te quemas.</small></div></button>
+    <button class="g" data-go="head"><svg viewBox="0 0 64 64"><circle cx="32" cy="40" r="20" fill="#fff6d6"/><rect x="14" y="4" width="36" height="22" rx="5" fill="#4cc3ff"/><text x="32" y="20" font-size="12" text-anchor="middle" font-family="Bowlby One" fill="#111">¿?</text><circle cx="25" cy="40" r="3" fill="#111"/><circle cx="39" cy="40" r="3" fill="#111"/></svg><div><b>En la frente</b><small>El móvil en tu frente. Los demás te lo explican sin decir la palabra.</small></div></button>
+    <button class="g" data-go="likely"><svg viewBox="0 0 64 64"><path d="M8 40l26-8 4 10-26 8z" fill="#ffd21f"/><circle cx="46" cy="24" r="12" fill="#ff6a1f"/><path d="M40 22h12M46 16v12" stroke="#111" stroke-width="4"/></svg><div><b>¿Quién es más probable?</b><small>Cuenta atrás y todos señaláis a la vez. Sin piedad.</small></div></button>
+    <button class="g" data-go="truth"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="30" height="42" rx="6" fill="#5cff8a" transform="rotate(-10 21 31)"/><rect x="28" y="10" width="30" height="42" rx="6" fill="#ff6a1f" transform="rotate(10 43 31)"/></svg><div><b>Verdad o reto</b><small>Por turnos. Quien se raja suma un punto de cobarde.</small></div></button>
+    <button class="g" data-go="imp"><svg viewBox="0 0 64 64"><path d="M14 58c0-16 8-26 18-26s18 10 18 26z" fill="#2a1a30"/><circle cx="32" cy="24" r="14" fill="#fff6d6"/><rect x="18" y="18" width="28" height="9" rx="4.5" fill="#ff3d47"/><path d="M12 16h40l-5-10H17z" fill="#111"/></svg><div><b>El Impostor</b><small>Todos tienen la palabra menos uno. Que no se note quién.</small></div></button>
+  </div>
+
+  <div class="lbl">Jugadores</div>
+  <div class="pl" id="pl"></div>
+  <form class="add" id="addf"><input id="addi" placeholder="Añadir jugador" maxlength="14" autocomplete="off"><button>+</button></form>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center}
+.hot{font-weight:700;color:var(--o)}
+.prompt{margin-top:10px;background:var(--y);color:#111;border-radius:24px;padding:22px 18px;text-align:center}
+.prompt small{font-weight:700;opacity:.65}
+.prompt .big{font-size:clamp(26px,8vw,36px);margin-top:6px}
+.prompt .let{display:inline-block;margin-top:12px;background:#111;color:var(--y);border-radius:12px;padding:4px 14px;font-family:"Bowlby One";font-size:26px}
+.holder{margin:16px 0;text-align:center}
+.holder small{color:var(--mut);font-weight:600}
+.holder h2{font-size:40px}
+.tickr{height:14px;background:#2b2a22;border-radius:9px;overflow:hidden}
+.tickr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--o));transition:width .3s}
+.boom{position:fixed;inset:0;z-index:9;background:var(--o);display:none;place-items:center;text-align:center;color:#111;padding:20px}
+.boom.on{display:grid;animation:flash .5s 2}
+@keyframes flash{50%{background:var(--y)}}
+.boom h2{font-size:clamp(46px,15vw,80px)}
+.boom p{font-size:20px;font-weight:700}
+.tbl{display:grid;gap:6px;margin-top:10px}
+.tr{display:flex;justify-content:space-between;background:var(--pan);border-radius:12px;padding:10px 14px;font-weight:600}
+.tr b{color:var(--o)}
+</style>
+<section class="scr" id="s-bomb">
+  <button class="back" data-go="home">Volver</button>
+  <div class="top"><h2 style="font-size:28px">Pasa el microondas</h2><span class="hot" id="bRound"></span></div>
+  <div id="bSetup">
+    <div class="lbl">Modo</div>
+    <div class="chips" id="bMode"></div>
+    <div class="lbl">Reglas</div>
+    <p style="margin:0;color:var(--mut)">Sale una frase. El que tiene el móvil dice una respuesta válida y toca "Pasar". El tiempo es secreto. Si suena el ding mientras lo tienes, te quemas. No se puede repetir y el grupo decide si una respuesta vale.</p>
+    <div class="lbl">Quemados</div>
+    <div class="tbl" id="bScore"></div>
+  </div>
+  <div id="bPlay" style="display:none">
+    <div class="prompt" id="bPrompt"></div>
+    <div class="holder"><small>Lo tiene</small><h2 id="bHolder"></h2></div>
+    <div class="tickr"><i id="bHeat"></i></div>
+    <p style="color:var(--mut);text-align:center;font-size:14px">La barra se calienta, pero no te dice cuándo explota.</p>
+  </div>
+</section>
+<div class="boom" id="boom"><div><h2>¡DING!</h2><p id="boomTxt"></p></div></div>
+
+<style>
+.hcard{margin-top:10px;border-radius:24px;background:var(--b);color:#111;min-height:46vh;display:grid;place-items:center;text-align:center;padding:20px;position:relative}
+.hcard .big{font-size:clamp(34px,12vw,60px);word-break:break-word}
+.hcard small{position:absolute;top:14px;left:0;right:0;font-weight:700;opacity:.6}
+.hcard.ok{background:var(--g)}.hcard.no{background:var(--o)}
+.hbar{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.hbar .led{font-size:44px;color:var(--g)}
+.hres{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hres span{border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px}
+.hres .y{background:#1f3a26;color:var(--g)}.hres .n{background:#3a1f14;color:var(--o)}
+</style>
+<section class="scr" id="s-head">
+  <button class="back" data-go="home">Volver</button>
+  <div class="top"><h2 style="font-size:28px">En la frente</h2></div>
+  <div id="hSetup">
+    <div class="lbl">Categorías (elige las que quieras)</div>
+    <div class="chips" id="hDeck"></div>
+    <div class="lbl">Tiempo</div>
+    <div class="chips" id="hTime"></div>
+    <p style="color:var(--mut)">Ponte el móvil en la frente con la pantalla hacia los demás. Ellos te dan pistas sin decir la palabra. Si aciertas, baja la cabeza (mirar al suelo). Para pasar, súbela (mirar al techo). Si el sensor no responde, toca la mitad derecha para acierto y la izquierda para pasar.</p>
+  </div>
+  <div id="hPlay" style="display:none">
+    <div class="hbar"><span class="led" id="hClock">60</span><b id="hPts" style="font-size:22px">0 aciertos</b></div>
+    <div class="hcard" id="hCard"><small id="hSm"></small><div class="big" id="hWord"></div></div>
+  </div>
+  <div id="hEnd" style="display:none"></div>
+</section>
+
+<style>
+.lk{margin-top:10px;background:var(--pan);border:1px solid var(--line);border-radius:24px;padding:24px 18px;text-align:center;min-height:42vh;display:grid;place-items:center}
+.lk small{color:var(--mut);font-weight:600}
+.lk .big{font-size:clamp(26px,8vw,36px);margin-top:10px;color:var(--y)}
+.cd{font-family:"Bowlby One";font-size:110px;color:var(--o);line-height:1}
+</style>
+<section class="scr" id="s-likely">
+  <button class="back" data-go="home">Volver</button>
+  <div class="top"><h2 style="font-size:28px">¿Quién es más probable?</h2></div>
+  <div class="lk" id="lkCard"></div>
+</section>
+
+<style>
+.tt{text-align:center;margin-top:14px}
+.tt small{color:var(--mut);font-weight:600}
+.tt h2{font-size:40px}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.vr button{min-height:120px;border-radius:22px;font-family:"Bowlby One";font-size:26px;color:#111}
+.tcard{margin-top:14px;border-radius:24px;padding:24px 18px;text-align:center;color:#111}
+.tcard small{font-weight:700;opacity:.6}
+.tcard p{font-size:22px;font-weight:700;margin:8px 0 0}
+</style>
+<section class="scr" id="s-truth">
+  <button class="back" data-go="home">Volver</button>
+  <div class="top"><h2 style="font-size:28px">Verdad o reto</h2></div>
+  <div id="tBox"></div>
+  <div class="lbl">Cobardes</div>
+  <div class="tbl" id="tScore"></div>
+</section>
+
+</div>
+<div class="dock"><div id="dock"></div></div>
+<style>
+#impW{position:fixed;inset:0;z-index:20;background:#120c16;display:none}
+#impW.on{display:block}
+#impW iframe{width:100%;height:100%;border:0;display:block}
+#impX{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:21;background:#000a;color:#fff;border:1px solid #fff3;border-radius:99px;min-height:40px;padding:0 16px;font-weight:600}
+</style>
+<div id="impW"><button id="impX">Salir</button></div>
+<script type="text/plain" id="impSrc"><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Impostor 4</title>
+<meta name="claude:search" content="Juego de El Impostor para jugar en grupo pasando el móvil. Cada jugador ve en secreto la palabra o descubre que es el impostor, luego se debate con temporizador, se vota y se suman puntos. Tiene niveles de dificultad Normal, Difícil, Pesadilla e Infierno con palabras relacionadas. Estilo oscuro de neón rojo, parecido a las apps de juego del impostor o del espía.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120c16;--card:#1f1524;--ink:#f6efe9;--mut:#a99aa6;--red:#ff3d47;--gold:#ffc83d;--line:#35263b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% -10%,#3a0f1c 0,var(--bg) 60%);background-attachment:fixed;color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,.big{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border-radius:14px}
+.app{max-width:520px;margin:0 auto;padding:18px 16px 110px;min-height:100%}
+.scr{display:none}.scr.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.btn{display:block;width:100%;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:14px;box-shadow:0 6px 0 #9e1520}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9e1520}
+.btn.alt{background:var(--card);box-shadow:0 6px 0 #0a060c;border:1px solid var(--line)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.dock>div{max-width:520px;margin:0 auto;display:grid;gap:10px}
+.lbl{color:var(--mut);font-size:14px;font-weight:600;margin:22px 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600;min-height:44px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:grid;grid-auto-flow:column;gap:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.hero{text-align:center;padding:18px 0 6px}
+.hero svg{width:min(62vw,230px);height:auto;filter:drop-shadow(0 12px 30px #ff3d4755)}
+.hero h1{font-size:46px;margin-top:6px;letter-spacing:-.5px}
+.hero h1 b{color:var(--red)}
+.hero p{color:var(--mut);margin:6px 0 0}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.p{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 8px}
+.av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#120c16;font-size:14px}
+.p span{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p button{min-height:36px;width:36px;background:none;color:var(--mut);font-size:20px}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:48px}
+.add button{background:var(--ink);color:var(--bg);font-weight:800;padding:0 18px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.tg+.tg{border-top:1px solid var(--line)}
+.tg small{display:block;color:var(--mut)}
+.sw{flex:none;width:54px;height:32px;min-height:32px;border-radius:99px;background:#3b2c40;position:relative}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--red)}.sw.on::after{left:26px}
+.score{display:grid;gap:6px}
+.sr{display:flex;align-items:center;gap:10px}
+.sr .bar{flex:1;height:10px;background:#2b1f30;border-radius:9px;overflow:hidden}
+.sr .bar i{display:block;height:100%;background:var(--gold)}
+.sr b{width:28px;text-align:right}
+.sr span{width:70px;font-weight:600;font-size:14px}
+</style>
+<section class="scr on" id="s-home">
+  <div class="hero">
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+      <ellipse cx="100" cy="158" rx="70" ry="8" fill="#000" opacity=".45"/>
+      <path d="M40 150c0-45 25-70 60-70s60 25 60 70z" fill="#2a1a30"/>
+      <path d="M58 72c0-30 18-48 42-48s42 18 42 48c0 22-18 40-42 40S58 94 58 72z" fill="#f6efe9"/>
+      <path d="M50 62h100l-10-30c-4-12-16-18-40-18s-36 6-40 18z" fill="#1a1020"/>
+      <rect x="40" y="58" width="120" height="10" rx="5" fill="#1a1020"/>
+      <rect x="66" y="66" width="68" height="20" rx="10" fill="#ff3d47"/>
+      <circle cx="84" cy="76" r="5" fill="#120c16"/><circle cx="116" cy="76" r="5" fill="#120c16"/>
+      <path d="M86 98q14 8 28 0" stroke="#120c16" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M100 112l-14 38h28z" fill="#ff3d47"/>
+    </svg>
+    <h1>El <b>Impostor</b></h1>
+    <p>Uno no sabe la palabra. Que no se note.</p>
+  </div>
+
+  <div class="lbl">Jugadores (<span id="pc">0</span>)</div>
+  <div class="pl" id="plist"></div>
+  <form class="add" id="addf"><input id="addi" placeholder="Añadir jugador" maxlength="14" autocomplete="off"><button>+</button></form>
+
+  <div class="lbl">Dificultad</div>
+  <div class="seg" id="diffSeg"></div>
+  <p id="diffTxt" style="color:var(--mut);font-size:14px;margin:8px 2px 0"></p>
+
+  <div class="lbl">Impostores</div>
+  <div class="seg" id="impSeg"></div>
+
+  <div class="lbl">Categorías</div>
+  <div class="chips" id="cats"></div>
+
+  <div class="lbl">Tiempo de debate</div>
+  <div class="seg" id="timeSeg"></div>
+
+  <div class="lbl">Reglas</div>
+  <div class="box">
+    <div class="tg"><div><b>Modo caos</b><small>A veces no hay impostor... o lo son todos</small></div><button class="sw" data-k="chaos" aria-label="Caos"></button></div>
+    <div class="tg"><div><b>Palabra trampa</b><small>El impostor recibe otra palabra parecida y no sabe que es impostor</small></div><button class="sw" data-k="trap" aria-label="Trampa"></button></div>
+  </div>
+
+  <div class="lbl">Marcador</div>
+  <div class="box"><div class="score" id="score"></div>
+  <button class="chip" style="margin-top:12px" id="resetSc">Reiniciar puntos</button></div>
+</section>
+
+<style>
+.pass{text-align:center;padding-top:6vh}
+.pass .av{width:84px;height:84px;font-size:36px;margin:0 auto 14px}
+.pass h2{font-size:34px}
+.pass p{color:var(--mut)}
+.cardw{perspective:1000px;margin:22px auto 0;width:min(100%,340px);aspect-ratio:3/4;user-select:none;-webkit-user-select:none;touch-action:none}
+.card{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.cardw.flip .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;text-align:center;padding:22px}
+.front{background:repeating-linear-gradient(45deg,#2a1a30 0 14px,#24162a 14px 28px);border:2px solid var(--line)}
+.front .big{font-size:22px;color:var(--mut)}
+.front .eye{font-size:13px;color:var(--mut);margin-top:8px}
+.back{transform:rotateY(180deg);background:var(--ink);color:var(--bg)}
+.back.imp{background:var(--red);color:#fff}
+.back small{display:block;font-weight:700;opacity:.7;margin-bottom:8px}
+.back .big{font-size:clamp(30px,10vw,44px);word-break:break-word}
+.back em{display:block;font-style:normal;margin-top:14px;font-weight:600}
+.prog{display:flex;gap:4px;justify-content:center;margin-top:18px}
+.prog i{width:22px;height:6px;border-radius:3px;background:#3b2c40}.prog i.d{background:var(--red)}
+</style>
+<section class="scr" id="s-reveal">
+  <div class="pass">
+    <div class="av" id="rvAv"></div>
+    <p>Pásale el móvil a</p>
+    <h2 id="rvName"></h2>
+    <div class="cardw" id="cardw">
+      <div class="card">
+        <div class="face front"><div><div class="big">Mantén pulsado</div><div class="eye">y que nadie mire</div></div></div>
+        <div class="face back" id="back"></div>
+      </div>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+</section>
+
+<style>
+.ring{position:relative;width:min(72vw,270px);aspect-ratio:1;margin:16px auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:"Archivo Black";font-size:56px}
+.ring.low .t{color:var(--red);animation:pul 1s infinite}
+@keyframes pul{50%{transform:scale(1.06)}}
+.starter{text-align:center}
+.starter small{color:var(--mut);font-weight:600}
+.starter h2{font-size:32px;margin-top:4px}
+.qs{margin-top:18px}
+.qs p{margin:0;font-weight:600}
+.qs small{color:var(--mut)}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+.order span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:14px}
+</style>
+<section class="scr" id="s-talk">
+  <div class="starter"><small>Empieza describiendo</small><h2 id="stName"></h2><div class="order" id="order"></div></div>
+  <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#2b1f30" stroke-width="8" fill="none"/><circle id="arc" cx="50" cy="50" r="45" stroke="#ff3d47" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="282.7"/></svg><div class="t" id="tm">0:00</div></div>
+  <div class="box qs" id="rules" style="border-color:var(--red)"></div>
+  <div class="box qs"><p id="qText"></p><small>Pregunta para animar la ronda</small><button class="chip" id="qNext" style="margin-top:10px">Otra pregunta</button></div>
+</section>
+
+<style>
+.vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.v{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 8px;font-weight:700}
+.v .av{width:48px;height:48px;font-size:20px}
+.v.on{border-color:var(--red);background:#3a1420}
+.vh{text-align:center}.vh h2{font-size:30px}.vh p{color:var(--mut);margin:6px 0 0}
+</style>
+<section class="scr" id="s-vote">
+  <div class="vh"><h2>¿Quién es?</h2><p>Votad en voz alta y marcad al acusado</p></div>
+  <div class="vg" id="vg"></div>
+</section>
+
+<style>
+.res{text-align:center;padding-top:4vh}
+.res .tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--mut)}
+.res h2{font-size:clamp(34px,11vw,48px);margin:14px 0 6px}
+.res .w{margin:18px 0;background:var(--ink);color:var(--bg);border-radius:20px;padding:18px}
+.res .w small{font-weight:700;opacity:.7}
+.res .w .big{font-size:34px}
+.res .imps{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.res .imps div{display:flex;align-items:center;gap:8px;background:#3a1420;border:1px solid var(--red);border-radius:99px;padding:5px 12px 5px 5px;font-weight:700}
+.res .pts{color:var(--gold);font-weight:700}
+.guess{margin-top:16px}
+.guess p{font-weight:700}
+.guess .seg button{background:var(--card);border:1px solid var(--line);font-weight:700}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<section class="scr" id="s-res"><div class="res" id="resBox"></div></section>
+
+</div>
+
+<div class="dock"><div id="dock"></div></div>
+<div class="conf" id="conf"></div>
+
+<script>
+{
+const COL=['#ff8a5c','#ffc83d','#7be0a8','#6fc7ff','#c79bff','#ff7ab6','#f6efe9','#9be36b','#ffd1a8','#8fe3e0'];
+const W={
+'Comida':'Paella|arroz,Tortilla de patatas|huevo,Pizza|horno,Sushi|arroz,Croquetas|bechamel,Churros|desayuno,Hamburguesa|pan,Gazpacho|frío,Kebab|salsa,Helado|verano,Jamón|cerdo,Palomitas|cine,Lentejas|cuchara,Tacos|México,Chocolate|dulce,Patatas bravas|bar',
+'Lugares':'Playa|arena,Hospital|bata,Aeropuerto|maleta,Gimnasio|sudor,Discoteca|música,Cementerio|silencio,Biblioteca|libros,Mercadona|carro,Gasolinera|coche,Iglesia|campana,Comisaría|placa,Peluquería|tijeras,Zoo|jaulas,Estadio|gradas,Ascensor|botones,Piscina|cloro',
+'Objetos':'Paraguas|lluvia,Cepillo de dientes|baño,Mando de la tele|sofá,Cargador|batería,Espejo|reflejo,Llaves|puerta,Gafas de sol|verano,Almohada|cama,Tijeras|cortar,Mechero|fuego,Reloj|tiempo,Cartera|dinero,Auriculares|música,Vela|cumpleaños,Martillo|clavo,Microondas|cocina',
+'Animales':'Perro|ladrido,Gato|bigotes,Tiburón|dientes,Pingüino|frío,Jirafa|cuello,Mosquito|picor,Caballo|silla,Pulpo|tentáculos,Oso|miel,Serpiente|veneno,Gallina|huevo,Delfín|agua,Murciélago|noche,Vaca|leche,Loro|habla,Caracol|lento',
+'Profesiones':'Policía|uniforme,Médico|receta,Profesor|pizarra,Bombero|manguera,Camarero|bandeja,Fontanero|tubería,Piloto|avión,Cocinero|delantal,Taxista|taxímetro,Peluquero|secador,Electricista|cable,Mecánico|grasa,Youtuber|vídeo,Futbolista|balón,Enfermera|inyección,Abogado|juicio',
+'Fiesta':'Resaca|dolor,Chupito|vaso,Karaoke|micrófono,Boda|novia,Despedida de soltero|disfraz,Nochevieja|uvas,Botellón|parque,Reguetón|perreo,Barbacoa|carbón,Cumpleaños|tarta,Taxi de vuelta|madrugada,Portero de discoteca|lista,Feria|caseta,Cubata|hielo,Selfie|móvil,After|sol',
+'España y Rumanía':'Sarmale|col,Mici|parrilla,Drácula|castillo,Sangría|jarra,Flamenco|palmas,Bucarest|capital,Mamaliga|maíz,Toros|plaza,Siesta|sofá,Dacia|coche,Ţuică|ciruela,Real Madrid|blanco,Cozonac|Navidad,Carpatos|montaña,Manele|música,Benidorm|playa',
+'Deportes':'Fútbol|gol,Tenis|raqueta,Boxeo|guantes,Natación|piscina,Pádel|pared,Esquí|nieve,Baloncesto|canasta,Ciclismo|bicicleta,Golf|hoyo,Surf|ola,Ajedrez|tablero,Fórmula 1|boxes,Yoga|esterilla,Maratón|meta,Escalada|cuerda,Billar|taco'
+};
+const P={
+'Comida':'Café|Zumo de naranja,Croquetas|Patatas bravas,Pizza|Hamburguesa,Sushi|Paella,Churros|Tortitas,Hamburguesa|Kebab,Helado|Tarta,Jamón|Queso,Lentejas|Cocido,Cerveza|Vino,Tortilla|Pisto,Palomitas|Nachos,Chocolate|Fresas,Gazpacho|Ensalada',
+'Lugares':'Playa|Montaña,Hospital|Colegio,Aeropuerto|Puerto,Discoteca|Gimnasio,Biblioteca|Museo,Mercadona|Ikea,Iglesia|Ayuntamiento,Hotel|Camping,Cine|Bolera,Parque|Zoo,Ascensor|Garaje,Piscina|Spa,Peluquería|Lavandería',
+'Objetos':'Tenedor|Sartén,Bolígrafo|Grapadora,Paraguas|Abanico,Almohada|Manta,Reloj|Collar,Mechero|Llavero,Tijeras|Cinta adhesiva,Gafas de sol|Gorra,Mochila|Cartera,Auriculares|Mando de la tele,Vela|Lámpara,Microondas|Lavadora,Sofá|Hamaca',
+'Animales':'Perro|Caballo,Gato|Conejo,Tiburón|Pulpo,Cocodrilo|Tortuga,Mosquito|Hormiga,Oso|Gorila,Gallina|Paloma,Rana|Caracol,Abeja|Mariposa,Ratón|Ardilla,Búho|Murciélago,Jirafa|Elefante,Pingüino|Foca',
+'Profesiones':'Médico|Profesor,Policía|Bombero,Camarero|Cajero,Fontanero|Pintor,Piloto|Capitán de barco,Cocinero|Panadero,Taxista|Repartidor,Abogado|Banquero,Peluquero|Tatuador,Dentista|Veterinario,Youtuber|Cantante,Futbolista|Árbitro',
+'Fiesta':'Boda|Graduación,Nochevieja|Carnaval,Chupito|Cachimba,Karaoke|Bolos,Barbacoa|Picnic,Cumpleaños|Baby shower,Resaca|Agujetas,Feria|Parque de atracciones,Despedida de soltero|Cena de empresa,Reguetón|Rock',
+'España y Rumanía':'Sarmale|Croquetas,Mici|Chorizo,Mamaliga|Tortilla,Ţuică|Sangría,Cozonac|Turrón,Bucarest|Barcelona,Dacia|Ferrari,Drácula|Don Quijote,Manele|Flamenco,Cárpatos|Sierra Nevada,Siesta|Vacaciones,Benidorm|Ibiza',
+'Deportes':'Tenis|Golf,Fútbol|Rugby,Boxeo|Esgrima,Natación|Atletismo,Esquí|Surf,Baloncesto|Voleibol,Ciclismo|Patinaje,Yoga|Crossfit,Maratón|Escalada,Billar|Dardos,Pádel|Ping-pong,Fórmula 1|Motocross'
+};
+const DIFF={normal:{t:'Normal',d:'Palabras variadas, el impostor solo sabe la categoría.',s:{time:180,hint:true,trap:false,chaos:false}},
+dificil:{t:'Difícil',d:'Palabras de la misma categoría, sin pista, 2 min. Una sola palabra por turno y prohibido repetir.',s:{time:120,hint:false,trap:false,chaos:false}},
+pesadilla:{t:'Pesadilla',d:'El impostor tiene una palabra relacionada (no igual) y no sabe que lo es. Caos activado, 90 segundos, dos vueltas de una palabra.',s:{time:90,hint:false,trap:true,chaos:true}},
+infierno:{t:'Infierno',d:'Nadie ve la categoría y el impostor no sabe que lo es. Caos activado, 60 segundos, tres vueltas de una palabra y nada de gestos.',s:{time:60,hint:false,trap:true,chaos:true}}};
+const Q=['¿Dónde lo encontrarías?','¿Lo usarías en una primera cita?','¿Cuánto cuesta más o menos?','¿Qué haría tu madre con esto?','¿Es mejor de día o de noche?','¿Qué olor tiene?','¿Lo llevarías a una isla desierta?','¿A quién del grupo le pega más?','¿Es más de verano o de invierno?','Dilo en una sola palabra','¿Cabe en un bolsillo?','¿Te daría miedo?','¿Lo tendrías en casa?','¿Qué famoso lo usaría?','¿Es legal?'];
+const DEF={players:['Florin','Diana','Anamaria','Pedro'],imp:1,cats:Object.keys(W),time:180,hint:false,chaos:false,trap:false,diff:'dificil',score:{}};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('impostor4')||'{}'))}catch(e){S=Object.assign({},DEF)}
+if(!DIFF[S.diff])S.diff='dificil';
+if(!S.v4){S.diff='infierno';Object.assign(S,DIFF.infierno.s);S.v4=1}
+if(S.imp>1)S.imp=1;
+if(S.diff==='dificil'&&S.time===180){Object.assign(S,DIFF.dificil.s)}
+S.hint=false;
+const save=()=>{try{localStorage.setItem('impostor4',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=n=>COL[S.players.indexOf(n)%COL.length]||COL[0];
+const av=n=>`<div class="av" style="background:${col(n)}">${esc(n[0]||'?').toUpperCase()}</div>`;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let R={},used=[],timer=null,vote=null;
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function show(id,dock){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('dock').innerHTML=dock||'';scrollTo(0,0)}
+
+function home(){
+  $('pc').textContent=S.players.length;
+  $('plist').innerHTML=S.players.map((p,i)=>`<div class="p">${av(p)}<span>${esc(p)}</span><button data-del="${i}" aria-label="Quitar">×</button></div>`).join('');
+  const maxI=Math.max(1,Math.floor((S.players.length-1)/2));if(S.imp>maxI)S.imp=maxI;
+  $('impSeg').innerHTML=[1,2,3].map(n=>`<button class="chip${S.imp===n?' on':''}" data-imp="${n}" ${n>maxI?'disabled style="opacity:.35"':''}>${n}</button>`).join('');
+  $('diffSeg').innerHTML=Object.keys(DIFF).map(k=>`<button class="chip${S.diff===k?' on':''}" data-diff="${k}">${DIFF[k].t}</button>`).join('');
+  $('diffTxt').textContent=DIFF[S.diff].d;
+  $('cats').innerHTML=Object.keys(W).map(c=>`<button class="chip${S.cats.includes(c)?' on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  $('timeSeg').innerHTML=[[120,'2 min'],[180,'3 min'],[300,'5 min'],[0,'Sin límite']].map(([v,t])=>`<button class="chip${S.time===v?' on':''}" data-time="${v}">${t}</button>`).join('');
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',!!S[b.dataset.k]));
+  const sc=S.players.map(p=>[p,S.score[p]||0]).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...sc.map(x=>x[1]));
+  $('score').innerHTML=sc.map(([p,v])=>`<div class="sr"><span>${esc(p)}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('');
+  const ok=S.players.length>=3&&S.cats.length;
+  show('s-home',`<button class="btn" id="go" ${ok?'':'disabled style="opacity:.5"'}>${ok?'Repartir cartas':'Mínimo 3 jugadores y 1 categoría'}</button>`);
+  save();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.del!=null){S.players.splice(+t.dataset.del,1);home()}
+  else if(t.dataset.imp){S.imp=+t.dataset.imp;home()}
+  else if(t.dataset.cat){const c=t.dataset.cat;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):S.cats.concat(c);home()}
+  else if(t.dataset.diff){S.diff=t.dataset.diff;Object.assign(S,DIFF[S.diff].s);home()}
+  else if(t.dataset.time!=null){S.time=+t.dataset.time;home()}
+  else if(t.dataset.k){S[t.dataset.k]=!S[t.dataset.k];if(t.dataset.k==='trap'&&S.trap)S.hint=false;if(t.dataset.k==='hint'&&S.hint)S.trap=false;home()}
+  else if(t.id==='resetSc'){S.score={};home()}
+  else if(t.id==='go')start();
+  else if(t.id==='nextP')nextP();
+  else if(t.id==='toVote')toVote();
+  else if(t.id==='qNext')$('qText').textContent=rnd(Q);
+  else if(t.dataset.v){vote=t.dataset.v;document.querySelectorAll('.v').forEach(x=>x.classList.toggle('on',x.dataset.v===vote));$('accuse').disabled=false;$('accuse').style.opacity=1;$('accuse').textContent='Acusar a '+vote}
+  else if(t.id==='accuse'&&vote)result();
+  else if(t.dataset.g)final(t.dataset.g==='1');
+  else if(t.id==='again')start();
+  else if(t.id==='menu')home();
+  else if(t.id==='timeUp'){clearInterval(timer);toVote()}
+});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addi').value.trim();if(v&&!S.players.includes(v)&&S.players.length<16){S.players.push(v);$('addi').value='';home()}});
+
+function pickWord(){
+  if(S.diff!=='normal'){
+    let pool=[];S.cats.forEach(c=>P[c].split(',').forEach(x=>{const [a,b]=x.split('|');const f=Math.random()<.5;pool.push({w:f?a:b,alt:f?b:a,h:c,c})}));
+    let fresh=pool.filter(p=>!used.includes(p.w)&&!used.includes(p.alt));if(!fresh.length){used=[];fresh=pool}
+    const p=rnd(fresh);used.push(p.w);return p;
+  }
+  let pool=[];S.cats.forEach(c=>W[c].split(',').forEach(x=>{const [w,h]=x.split('|');pool.push({w,h,c})}));
+  let fresh=pool.filter(p=>!used.includes(p.w));if(!fresh.length){used=[];fresh=pool}
+  const p=rnd(fresh);used.push(p.w);
+  const same=pool.filter(x=>x.c===p.c&&x.w!==p.w);p.alt=rnd(same).w;return p;
+}
+function start(){
+  const w=pickWord();const ps=S.players.slice();
+  let imps=shuf(ps).slice(0,S.imp),twist='';
+  if(S.chaos){const r=Math.random();if(r<.12){imps=[];twist='none'}else if(r<.2){imps=ps.slice();twist='all'}}
+  R={w,imps,twist,order:shuf(ps),i:0};
+  if(twist==='all'){R.allWords={};ps.forEach(p=>R.allWords[p]=pickWord().w)}
+  reveal();
+}
+function reveal(){
+  const p=R.order[R.i];
+  $('rvAv').outerHTML=`<div class="av" id="rvAv" style="background:${col(p)}">${esc(p[0]).toUpperCase()}</div>`;
+  $('rvName').textContent=p;
+  const isImp=R.imps.includes(p);let h;
+  if(R.twist==='all'||(isImp&&S.trap)){const ww=R.twist==='all'?R.allWords[p]:R.w.alt;h=`<div><small>Tu palabra</small><div class="big">${esc(ww)}</div>${S.diff==='infierno'?'<em>Categoría: ???</em>':'<em>Categoría: '+esc(R.w.c)+'</em>'}</div>`;$('back').className='face back'}
+  else if(isImp){h=`<div><small>Eres el</small><div class="big">IMPOSTOR</div>${S.diff==='infierno'?'<em>Categoría: ???</em>':'<em>Categoría: '+esc(R.w.c)+'</em>'}</div>`;$('back').className='face back imp'}
+  else{h=`<div><small>La palabra es</small><div class="big">${esc(R.w.w)}</div>${S.diff==='infierno'?'<em>Categoría: ???</em>':'<em>Categoría: '+esc(R.w.c)+'</em>'}</div>`;$('back').className='face back'}
+  $('back').innerHTML=h;
+  $('prog').innerHTML=R.order.map((_,i)=>`<i class="${i<R.i?'d':''}"></i>`).join('');
+  R.seen=false;$('cardw').classList.remove('flip');
+  show('s-reveal',`<button class="btn alt" id="nextP" disabled style="opacity:.4">Mira tu carta primero</button>`);
+}
+const cw=$('cardw');
+const on=e=>{e.preventDefault();cw.classList.add('flip');vib(30);if(!R.seen){R.seen=true;const b=$('nextP');b.disabled=false;b.style.opacity=1;b.textContent=R.i<R.order.length-1?'Listo, pasar el móvil':'Empezar debate'}};
+const off=()=>cw.classList.remove('flip');
+cw.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>cw.addEventListener(ev,off));
+cw.addEventListener('contextmenu',e=>e.preventDefault());
+function nextP(){if(!R.seen)return;R.i++;R.i<R.order.length?reveal():talk()}
+
+function talk(){
+  const cand=R.imps.length&&R.imps.length<S.players.length?S.players.filter(p=>!R.imps.includes(p)):S.players;
+  const st=rnd(cand);const i=S.players.indexOf(st);const ord=S.players.slice(i).concat(S.players.slice(0,i));
+  $('stName').textContent=st;$('order').innerHTML=ord.map((p,k)=>`<span>${k+1}. ${esc(p)}</span>`).join('');
+  $('qText').textContent=rnd(Q);
+  const rl=$('rules');
+  if(S.diff==='normal')rl.style.display='none';
+  else{rl.style.display='block';rl.innerHTML=`<p>Reglas ${DIFF[S.diff].t.toLowerCase()}</p><small>${S.diff==='infierno'?'Tres vueltas. UNA palabra por vuelta, sin gestos ni explicaciones. Prohibido repetir. Nadie sabe la categoría y cualquiera puede ser el impostor sin saberlo, incluido tú.':S.diff==='pesadilla'?'Dos vueltas. Cada uno dice UNA palabra por vuelta. Prohibido repetir palabras ya dichas. Cuidado: puede que tú seas el impostor sin saberlo.':'Cada uno dice UNA sola palabra. Prohibido repetir palabras ya dichas. Quien dude más de 5 segundos, sospechoso.'}</small>`}
+  show('s-talk',`<button class="btn" id="toVote">Ir a votar</button>`);
+  clearInterval(timer);const arc=$('arc'),ring=$('ring');ring.classList.remove('low');
+  if(!S.time){$('tm').textContent='∞';arc.style.strokeDashoffset=0;return}
+  let left=S.time;const tick=()=>{$('tm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');arc.style.strokeDashoffset=282.7*(1-left/S.time);ring.classList.toggle('low',left<=15)};
+  tick();timer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(timer);vib([200,100,200,100,400]);$('tm').textContent='¡Ya!'}},1000);
+}
+function toVote(){
+  clearInterval(timer);vote=null;
+  $('vg').innerHTML=S.players.map(p=>`<button class="v" data-v="${esc(p)}">${av(p)}${esc(p)}</button>`).join('')+`<button class="v" data-v="Nadie" style="grid-column:1/-1"><div class="av" style="background:#3b2c40;color:var(--ink)">?</div>No hay impostor</button>`;
+  show('s-vote',`<button class="btn" id="accuse" disabled style="opacity:.4">Elige a alguien</button>`);
+}
+function pts(list,n){list.forEach(p=>S.score[p]=(S.score[p]||0)+n)}
+function result(){
+  const inn=S.players.filter(p=>!R.imps.includes(p));
+  let h='';
+  if(R.twist==='none'){
+    const ok=vote==='Nadie';if(ok)pts(S.players,2);
+    h=`<span class="tag">Modo caos</span><h2>${ok?'¡Nadie era impostor!':'Era todo mentira'}</h2><p>Esta ronda no había impostor. ${ok?'Lo habéis olido: +2 para todos.':esc(vote)+' ha sufrido para nada. 0 puntos.'}</p>${wbox()}`;
+    return end(h,ok);
+  }
+  if(R.twist==='all'){
+    if(vote==='Nadie'){pts(S.players,1)}
+    h=`<span class="tag">Modo caos</span><h2>¡Todos erais impostores!</h2><p>Cada uno tenía una palabra distinta. ${vote==='Nadie'?'+1 para todos por sobrevivir al caos.':'Nadie gana puntos.'}</p><div class="box" style="text-align:left">${S.players.map(p=>`<div class="sr"><span>${esc(p)}</span><b style="width:auto">${esc(R.allWords[p])}</b></div>`).join('')}</div>`;
+    return end(h,false);
+  }
+  const caught=R.imps.includes(vote);
+  R.caught=caught;
+  if(caught){
+    h=`<span class="tag">Acusado: ${esc(vote)}</span><h2>¡Pillado!</h2><div class="imps">${R.imps.map(p=>`<div>${av(p)}${esc(p)}</div>`).join('')}</div><div class="guess box"><p>Última oportunidad: ${esc(vote)}, di la palabra en voz alta.</p><div class="seg"><button data-g="1">Acierta</button><button data-g="0">Falla</button></div></div>`;
+    show('s-res','');$('resBox').innerHTML=h;
+  }else{
+    pts(R.imps,({normal:3,dificil:4,pesadilla:5,infierno:6})[S.diff]);
+    h=`<span class="tag">Acusado: ${esc(vote)}</span><h2>Os la ha colado</h2><p>${vote==='Nadie'?'Sí había impostor.':esc(vote)+' era inocente.'}</p><div class="imps">${R.imps.map(p=>`<div>${av(p)}${esc(p)}</div>`).join('')}</div><p class="pts">+${({normal:3,dificil:4,pesadilla:5,infierno:6})[S.diff]} para ${R.imps.map(esc).join(' y ')}</p>${wbox()}`;
+    end(h,false);
+  }
+}
+function final(g){
+  const inn=S.players.filter(p=>!R.imps.includes(p));
+  let h;
+  if(g){pts(R.imps,2);h=`<span class="tag">Robo de última hora</span><h2>¡La ha adivinado!</h2><div class="imps">${R.imps.map(p=>`<div>${av(p)}${esc(p)}</div>`).join('')}</div><p class="pts">+2 para el impostor</p>${wbox()}`;end(h,false)}
+  else{pts(inn,1);h=`<span class="tag">Caso cerrado</span><h2>Ganan los inocentes</h2><div class="imps">${R.imps.map(p=>`<div>${av(p)}${esc(p)}</div>`).join('')}</div><p class="pts">+1 para cada inocente</p>${wbox()}`;end(h,true)}
+}
+const wbox=()=>`<div class="w"><small>La palabra era</small><div class="big">${esc(R.w.w)}</div>${S.trap?`<small>Palabra trampa: ${esc(R.w.alt)}</small>`:''}</div>`;
+function end(h,party){
+  save();show('s-res',`<button class="btn" id="again">Otra ronda</button><button class="btn alt" id="menu">Ajustes y marcador</button>`);
+  $('resBox').innerHTML=h;vib(party?[60,40,60]:300);
+  if(party&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const c=$('conf');c.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${rnd(COL)};animation-delay:${Math.random()*.8}s"></i>`).join('');setTimeout(()=>c.innerHTML='',3500)}
+}
+home();
+}
+<\/script>
+</body>
+</html>
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let AC=null;
+function beep(f,d,type,vol){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const ding=()=>{beep(1320,1.2,'sine',.25);setTimeout(()=>beep(1760,1,'sine',.18),120)};
+
+const DEF={players:['Florin','Diana','Anamaria','Pedro'],burn:{},cow:{},bMode:'mix',hDecks:['Famosos','Películas','Animales','Acciones','Objetos'],hTime:60};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('recalentado')||'{}'))}catch(e){S=Object.assign({},DEF)}
+if(!Array.isArray(S.hDecks))S.hDecks=DEF.hDecks.slice();
+const save=()=>{try{localStorage.setItem('recalentado',JSON.stringify(S))}catch(e){}};
+
+const BOMB={
+cabe:['Algo que cabe en un microondas','Algo que cabe en un bolsillo','Algo que cabe en una mochila','Algo que cabe en la boca','Algo que cabe en una caja de zapatos','Algo que cabe en el maletero de un coche','Algo que cabe en una nevera','Algo que cabe en una taza','Algo que cabe en un bolso de mano','Algo que cabe en un sobre'],
+nocabe:['Algo que NUNCA meterías en un microondas','Algo más grande que una nevera','Algo que no cabe por una puerta','Algo que pesa más que tú','Algo que no cabe en un ascensor','Algo más pequeño que una hormiga'],
+todo:['Algo que se puede romper','Algo que huele mal','Algo que tiene ruedas','Algo que encuentras en un baño','Algo que es amarillo','Algo que hace ruido','Algo que se come con las manos','Algo que llevas a la playa','Algo que da miedo','Algo que se enchufa','Algo que tiene agujeros','Algo que se puede regalar a una suegra','Algo que pica','Algo que se derrite','Algo que flota','Una marca de coche','Un país de Europa','Una palabra en rumano','Un cantante español','Algo que hay en un gimnasio','Una excusa para llegar tarde','Algo que dirías en una primera cita','Algo que hay en Mercadona','Una cosa que haces borracho','Un insulto que no sea un taco','Una serie o película','Algo que se lleva en la cabeza','Un animal que no tendrías de mascota','Algo que tiene botones','Algo que da vergüenza que te pillen haciendo']
+};
+const LETTERS='ABCDEFGLMPRST';
+const HEAD={
+'Famosos':['Rosalía','Messi','Cristiano Ronaldo','Shakira','Bad Bunny','Rafa Nadal','Ibai','Elon Musk','Taylor Swift','Julio Iglesias','Belén Esteban','Ana Obregón','Dani Rovira','Penélope Cruz','Antonio Banderas','David Bisbal','Lamine Yamal','Fernando Alonso','Inna','Simona Halep','Gheorghe Hagi','Nadia Comăneci','Michael Jackson','Kim Kardashian','La Pantoja','El Rubius','Aitana','Quevedo','Bizarrap','Papa Francisco'],
+'Películas':['Titanic','Torrente','Shrek','Avatar','El Rey León','Ocho apellidos vascos','Harry Potter','Star Wars','Toy Story','Frozen','Jurassic Park','Rocky','Matrix','Spiderman','Batman','Piratas del Caribe','El Padrino','Coco','Buscando a Nemo','Los Vengadores','La Casa de Papel','Juego de Tronos','Stranger Things','Friends','Los Simpson','Bob Esponja','Pocoyó','El juego del calamar','Breaking Bad','Barbie'],
+'Animales':['Canguro','Pulpo','Pingüino','Jirafa','Murciélago','Camaleón','Perezoso','Flamenco','Erizo','Tiburón martillo','Koala','Hipopótamo','Mapache','Llama','Caracol','Ornitorrinco','Medusa','Avestruz','Morsa','Gallo','Cabra','Delfín','Oso panda','Lobo','Abeja','Cocodrilo','Búho','Gorila','Mofeta','Hámster'],
+'Acciones':['Hacer la croqueta','Bailar reguetón','Hacer surf','Cambiar un pañal','Pescar','Hacer yoga','Llorar viendo una peli','Ligar en una discoteca','Aparcar en paralelo','Sacar la basura','Montar en bici','Hacer una paella','Tender la ropa','Hacer un selfie','Bucear','Darse una ducha fría','Roncar','Estornudar','Patinar sobre hielo','Hacer flexiones','Ordeñar una vaca','Cortar cebolla','Planchar','Jugar a la Play','Hacer un TikTok','Pedir un Uber','Dormir en el sofá','Esquiar','Peinarse','Correr una maratón'],
+'Objetos':['Tostadora','Aspiradora','Paraguas','Cepillo de dientes','Despertador','Calculadora','Tenedor','Martillo','Patinete','Almohada','Bañera','Ventilador','Microondas','Mando de la tele','Secador','Botijo','Trampolín','Escoba','Calcetín','Peluca','Ataúd','Lavadora','Gafas de buceo','Corcho','Sacacorchos','Linterna','Hucha','Brújula','Semáforo','Grúa']
+};
+const hPool=()=>[].concat(...S.hDecks.map(k=>(HEAD[k]||[]).map(w=>[w,k])));
+const LIKELY=['quedarse dormido en el cine', 'perder el móvil y llamarse a sí mismo para encontrarlo', 'comerse lo que se cae al suelo', 'hablar solo por la calle', 'saludar a alguien que no le estaba saludando a él', 'tropezar con algo que no existe', 'llevar la ropa del revés sin darse cuenta', 'pedir lo mismo de siempre en el restaurante', 'quemar el agua al cocinar', 'bailar en el supermercado', 'asustarse con su propio reflejo', 'dejarse las llaves dentro del coche', 'reírse de su propio chiste antes de terminarlo', 'cantar en la ducha a pleno pulmón', 'echarse la siesta más larga', 'hacerse un selfie con un famoso por la calle', 'perderse con el GPS puesto', 'comerse un plato entero de croquetas solo', 'llegar tarde por estar eligiendo ropa', 'adoptar diez gatos', 'ganar un concurso de comer pizza', 'empezar una dieta el lunes y dejarla el martes', 'pedir comida a domicilio estando al lado del restaurante', 'hablarle a las plantas', 'sobrevivir en una isla desierta con una cuchara', 'ponerse a llorar con un anuncio', 'hacerse fan de una serie turca', 'dormirse en el sofá con la tele puesta', 'confundir la sal con el azúcar', 'olvidar a qué ha venido a la cocina', 'sacar un 10 en un examen sin estudiar', 'ser el primero en apuntarse a bailar en una boda', 'mandar un mensaje al grupo equivocado', 'hacer de DJ sin que nadie se lo pida', 'ir en pijama a comprar el pan', 'ser abducido por extraterrestres', 'comprar algo en la teletienda', 'quedarse atascado en un tobogán', 'ganar a todos al Mario Kart', 'pedir perdón a un mueble después de chocarse', 'convertirse en influencer de memes', 'acabar bailando encima de una mesa', 'reírse en el momento más serio', 'comerse el postre antes que la comida', 'perderse en Ikea'];
+const TRUTH=['¿Cuál es la mentira más gorda que has dicho a alguien de esta mesa?','¿Cuál es la comida más rara que te ha gustado?','¿Cuál es el peor corte de pelo que has llevado?','¿Cuál ha sido tu peor cita?','¿Qué es lo que más te molesta de la persona de tu derecha?','¿Qué superpoder inútil te gustaría tener?','¿Cuál es tu mayor miedo absurdo?','¿Qué has hecho por dinero de lo que te arrepientas?','¿Cuál es la canción que más vergüenza te da que te guste?','¿A quién de aquí llamarías si te detienen?','¿Qué es lo más infantil que sigues haciendo?','¿Cuál es el peor regalo que te han hecho y quién te lo hizo?','¿Qué secreto has guardado más tiempo?','¿Cuál es tu crush famoso más vergonzoso?','¿Qué opinas de verdad de la última foto de perfil de alguien de aquí?','¿Has fingido estar enfermo para no ir a algo? ¿A qué?','¿Qué canción escuchas a escondidas?','Si fueras un animal, ¿cuál serías y por qué?','¿Qué harías si fueras invisible un día?','¿Qué es lo último que te ha hecho llorar?'];
+const DARE=['Haz de estatua durante una ronda entera sin reírte','Imita a alguien de la mesa hasta que adivinen quién es','Habla con acento argentino durante 3 rondas','Haz 15 sentadillas mientras cantas','Canta el estribillo de una canción cambiando la letra por cosas de comida','Deja que alguien te haga un peinado','Haz tu mejor cara de anuncio de champú','Di un piropo a cada jugador','Baila sin música 30 segundos','Narra lo que hace el jugador de tu izquierda como si fuera un documental de animales','Habla en rumano (o inténtalo) hasta tu próximo turno','Haz tu mejor imitación de un presentador de telediario','Deja que te pinten un bigote','Cuenta un chiste malo; si nadie se ríe, otro reto','Bebe un vaso de agua sin usar las manos','Pon voz de bebé hasta tu próximo turno','Habla como un robot hasta tu próximo turno','Haz una declaración de amor a la nevera','Di el abecedario al revés lo más rápido que puedas','Camina como un pingüino hasta la puerta y vuelve'];
+
+function show(id,dock){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$('dock').innerHTML=dock||'';scrollTo(0,0)}
+function stopAll(){clearTimeout(B.t);clearInterval(B.tk);clearInterval(H.iv);clearInterval(L.iv)}
+
+/* HOME */
+function home(){
+  stopAll();
+  $('pl').innerHTML=S.players.map((p,i)=>`<span class="pp">${esc(p)}<button data-del="${i}" aria-label="Quitar">×</button></span>`).join('');
+  show('home');save();
+}
+setInterval(()=>{const d=new Date();$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addi').value.trim();if(v&&!S.players.includes(v)&&S.players.length<16){S.players.push(v);$('addi').value='';home()}});
+
+/* BOMB */
+const B={};
+const MODES={mix:'Mezcla',cabe:'Cabe en...',nocabe:'No cabe',todo:'Libre',letra:'Con letra'};
+function bomb(){
+  stopAll();
+  $('bMode').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="chip${S.bMode===k?' on':''}" data-bm="${k}">${v}</button>`).join('');
+  bScore();$('bSetup').style.display='block';$('bPlay').style.display='none';$('bRound').textContent='';
+  show('bomb',`<button class="btn" id="bStart">Encender</button>`);save();
+}
+function bScore(){const r=S.players.map(p=>[p,S.burn[p]||0]).sort((a,b)=>b[1]-a[1]);$('bScore').innerHTML=r.map(([p,v])=>`<div class="tr">${esc(p)}<b>${v}</b></div>`).join('')}
+function bStart(){
+  const m=S.bMode;let pool=m==='cabe'?BOMB.cabe:m==='nocabe'?BOMB.nocabe:[].concat(BOMB.cabe,BOMB.nocabe,BOMB.todo);
+  if(m==='todo')pool=BOMB.todo;
+  const pr=rnd(pool);const letter=(m==='letra'||(m==='mix'&&Math.random()<.3))?rnd(LETTERS):'';
+  $('bPrompt').innerHTML=`<small>Di</small><div class="big">${esc(pr)}</div>${letter?`<div class="let">que empiece por ${letter}</div>`:''}`;
+  B.i=Math.floor(Math.random()*S.players.length);B.len=14000+Math.random()*26000;B.st=Date.now();
+  $('bHolder').textContent=S.players[B.i];$('bSetup').style.display='none';$('bPlay').style.display='block';
+  show('bomb',`<button class="btn" id="bPass" style="min-height:90px;font-size:24px">¡Dicho! Pasar</button>`);
+  const tick=()=>{const p=(Date.now()-B.st)/B.len;$('bHeat').style.width=Math.min(100,15+p*80)+'%';beep(p>.7?900:600,.05,'square',.05);clearTimeout(B.tk);B.tk=setTimeout(tick,Math.max(130,700-p*560))};
+  tick();
+  B.t=setTimeout(()=>{clearTimeout(B.tk);const p=S.players[B.i];S.burn[p]=(S.burn[p]||0)+1;save();ding();vib([400,100,400]);$('boomTxt').textContent=p+' se ha quemado';$('boom').classList.add('on');setTimeout(()=>{$('boom').classList.remove('on');bomb()},2600)},B.len);
+}
+function bPass(){B.i=(B.i+1)%S.players.length;$('bHolder').textContent=S.players[B.i];vib(25);beep(400,.08,'triangle',.08)}
+
+/* HEADS */
+const H={};
+function head(){
+  stopAll();
+  $('hDeck').innerHTML=Object.keys(HEAD).map(k=>`<button class="chip${S.hDecks.includes(k)?' on':''}" data-hd="${k}">${k}</button>`).join('');
+  $('hTime').innerHTML=[45,60,90].map(t=>`<button class="chip${S.hTime===t?' on':''}" data-ht="${t}">${t} s</button>`).join('');
+  $('hSetup').style.display='block';$('hPlay').style.display='none';$('hEnd').style.display='none';
+  show('head',`<button class="btn" id="hStart">Empezar</button>`);save();
+}
+function hStart(){tiltArmed=false;
+  if(!S.hDecks.length)return;H.deck=shuf(hPool());H.res=[];H.left=S.hTime;H.cur=null;
+  $('hSetup').style.display='none';$('hEnd').style.display='none';$('hPlay').style.display='block';
+  show('head','');
+  let c=3;$('hCard').className='hcard';$('hSm').textContent='Ponte el móvil en la frente';$('hWord').textContent=c;$('hClock').textContent=H.left;$('hPts').textContent='0 aciertos';
+  H.iv=setInterval(()=>{c--;if(c>0){$('hWord').textContent=c;beep(500,.1)}else{clearInterval(H.iv);beep(900,.2);hNext();H.iv=setInterval(()=>{H.left--;$('hClock').textContent=H.left;if(H.left<=5)beep(700,.08);if(H.left<=0)hEnd()},1000)}},1000);
+  beep(500,.1);
+}
+function hNext(){const it=H.deck.pop()||rnd(hPool());H.cur=it[0];$('hCard').className='hcard';$('hSm').textContent=it[1];$('hWord').textContent=H.cur}
+function hHit(ok){if(!H.cur||H.lock)return;H.res.push([H.cur,ok]);H.lock=true;$('hCard').className='hcard '+(ok?'ok':'no');$('hWord').textContent=ok?'¡Sí!':'Paso';beep(ok?1000:200,.25,ok?'sine':'sawtooth',.12);vib(ok?40:[20,40,20]);$('hPts').textContent=H.res.filter(r=>r[1]).length+' aciertos';setTimeout(()=>{H.lock=false;hNext()},500)}
+function hEnd(){clearInterval(H.iv);H.cur=null;ding();vib(300);const n=H.res.filter(r=>r[1]).length;
+  $('hPlay').style.display='none';$('hEnd').style.display='block';
+  $('hEnd').innerHTML=`<div class="prompt" style="margin-top:14px"><small>Tiempo</small><div class="big">${n} aciertos</div></div><div class="hres">${H.res.map(([w,o])=>`<span class="${o?'y':'n'}">${esc(w)}</span>`).join('')}</div>`;
+  show('head',`<button class="btn" id="hStart">Otra vez</button><button class="btn alt" data-go="home">Salir</button>`)}
+let tiltArmed=true;
+window.addEventListener('devicemotion',e=>{const g=e.accelerationIncludingGravity;if(!g||g.z==null||!H.cur)return;const z=g.z;
+  if(tiltArmed&&z<-6.5){tiltArmed=false;hHit(true)}else if(tiltArmed&&z>6.5){tiltArmed=false;hHit(false)}else if(Math.abs(z)<3)tiltArmed=true});
+async function askTilt(){try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')await DeviceMotionEvent.requestPermission()}catch(e){}}
+$('hCard').addEventListener('pointerdown',e=>{if(!H.cur)return;const r=e.currentTarget.getBoundingClientRect();hHit(e.clientX>r.left+r.width/2)});
+
+/* LIKELY */
+const L={deck:[]};
+function likely(){stopAll();lkCard()}
+function lkCard(){if(!L.deck.length)L.deck=shuf(LIKELY);L.cur=L.deck.pop();$('lkCard').innerHTML=`<div><small>¿Quién es más probable que...</small><div class="big">${esc(L.cur)}?</div></div>`;show('likely',`<button class="btn" id="lkGo">3, 2, 1... ¡señalad!</button>`)}
+function lkGo(){let c=3;const draw=()=>{$('lkCard').innerHTML=`<div><small>${esc(L.cur)}</small><div class="cd">${c||'¡YA!'}</div></div>`;beep(c?520:1040,.15,'square',.1);if(!c)vib(200)};draw();show('likely','');
+  L.iv=setInterval(()=>{c--;draw();if(c<=0){clearInterval(L.iv);setTimeout(()=>show('likely',`<button class="btn" id="lkNext">Siguiente</button><button class="btn alt" data-go="home">Salir</button>`),700)}},800)}
+
+/* TRUTH */
+const T={i:0,t:[],d:[]};
+function truth(){stopAll();tTurn()}
+function tTurn(){const p=S.players[T.i%S.players.length];$('tBox').innerHTML=`<div class="tt"><small>Le toca a</small><h2>${esc(p)}</h2></div><div class="vr"><button style="background:var(--g)" data-tc="v">Verdad</button><button style="background:var(--o)" data-tc="r">Reto</button></div><div style="margin-top:10px"><button class="chip" data-tc="x">Me la juego: que elija el móvil</button></div>`;tScore();show('truth','')}
+function tCard(k){if(k==='x')k=Math.random()<.5?'v':'r';const src=k==='v'?'t':'d';if(!T[src].length)T[src]=shuf(k==='v'?TRUTH:DARE);const txt=T[src].pop();const p=S.players[T.i%S.players.length];
+  $('tBox').innerHTML=`<div class="tt"><small>${esc(p)}</small></div><div class="tcard" style="background:${k==='v'?'var(--g)':'var(--o)'}"><small>${k==='v'?'Verdad':'Reto'}</small><p>${esc(txt)}</p></div>`;
+  show('truth',`<button class="btn" id="tDone">Hecho</button><button class="btn alt" id="tCow">Me rajo</button>`)}
+function tScore(){$('tScore').innerHTML=S.players.map(p=>[p,S.cow[p]||0]).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<div class="tr">${esc(p)}<b>${v}</b></div>`).join('')}
+
+function imp(){stopAll();const w=$('impW');if(!w.querySelector('iframe')){const fr=document.createElement('iframe');fr.title='El Impostor';fr.srcdoc=$('impSrc').textContent.replace(/<\\\/script/g,'</'+'script');w.appendChild(fr)}w.classList.add('on');document.body.style.overflow='hidden'}
+$('impX').addEventListener('click',()=>{$('impW').classList.remove('on');document.body.style.overflow='';home()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.go){({home,bomb,head,likely,truth,imp})[d.go]()}
+  else if(d.del!=null){S.players.splice(+d.del,1);home()}
+  else if(d.bm){S.bMode=d.bm;bomb()}
+  else if(d.hd){const k=d.hd;S.hDecks=S.hDecks.includes(k)?S.hDecks.filter(x=>x!==k):S.hDecks.concat(k);head()}
+  else if(d.ht){S.hTime=+d.ht;head()}
+  else if(d.tc)tCard(d.tc);
+  else if(t.id==='bStart'){if(S.players.length<2)return;bStart()}
+  else if(t.id==='bPass')bPass();
+  else if(t.id==='hStart'){askTilt();hStart()}
+  else if(t.id==='lkGo')lkGo();
+  else if(t.id==='lkNext')lkCard();
+  else if(t.id==='tDone'){T.i++;tTurn()}
+  else if(t.id==='tCow'){const p=S.players[T.i%S.players.length];S.cow[p]=(S.cow[p]||0)+1;save();T.i++;tTurn()}
+});
+home();
+}
+</script>
+</body>
+</html>
