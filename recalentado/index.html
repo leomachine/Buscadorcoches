@@ -654,7 +654,7 @@ function head(){
   $('hSetup').style.display='block';$('hPlay').style.display='none';$('hEnd').style.display='none';
   show('head',`<button class="btn" id="hStart">Empezar</button>`);save();
 }
-function hStart(){tiltArmed=false;
+function hStart(){tiltArmed=false;base=null;calm=0;
   if(!S.hDecks.length)return;H.deck=shuf(hPool());H.res=[];H.left=S.hTime;H.cur=null;
   $('hSetup').style.display='none';$('hEnd').style.display='none';$('hPlay').style.display='block';
   show('head','');
@@ -668,9 +668,18 @@ function hEnd(){clearInterval(H.iv);H.cur=null;ding();vib(300);const n=H.res.fil
   $('hPlay').style.display='none';$('hEnd').style.display='block';
   $('hEnd').innerHTML=`<div class="prompt" style="margin-top:14px"><small>Tiempo</small><div class="big">${n} aciertos</div></div><div class="hres">${H.res.map(([w,o])=>`<span class="${o?'y':'n'}">${esc(w)}</span>`).join('')}</div>`;
   show('head',`<button class="btn" id="hStart">Otra vez</button><button class="btn alt" data-go="home">Salir</button>`)}
-let tiltArmed=true;
-window.addEventListener('devicemotion',e=>{const g=e.accelerationIncludingGravity;if(!g||g.z==null||!H.cur)return;const z=g.z;
-  if(tiltArmed&&z<-6.5){tiltArmed=false;hHit(true)}else if(tiltArmed&&z>6.5){tiltArmed=false;hHit(false)}else if(Math.abs(z)<3)tiltArmed=true});
+let tiltArmed=false,fz=null,base=null,hold=0,holdDir=0,calm=0,cool=0;
+window.addEventListener('devicemotion',e=>{const g=e.accelerationIncludingGravity;if(!g||g.z==null)return;
+  fz=fz==null?g.z:fz*0.85+g.z*0.15;
+  if(!H.cur||H.lock){hold=0;return}
+  if(base==null)base=fz;
+  const d=fz-base,now=Date.now();
+  if(!tiltArmed){if(Math.abs(d)<2.5){if(!calm)calm=now;if(now-calm>350&&now>cool)tiltArmed=true}else calm=0;return}
+  const dir=d<-6?1:d>6?-1:0;
+  if(!dir&&Math.abs(d)<2.5)base+=(fz-base)*0.02;
+  if(dir&&dir===holdDir){if(now-hold>220){tiltArmed=false;calm=0;cool=now+900;holdDir=0;hHit(dir===1)}}
+  else{holdDir=dir;hold=now}
+});
 async function askTilt(){try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')await DeviceMotionEvent.requestPermission()}catch(e){}}
 $('hCard').addEventListener('pointerdown',e=>{if(!H.cur)return;const r=e.currentTarget.getBoundingClientRect();hHit(e.clientX>r.left+r.width/2)});
 
